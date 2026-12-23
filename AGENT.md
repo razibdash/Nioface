@@ -1,0 +1,64 @@
+# AI Agent Rules
+
+Rules for AI coding agents working on Nioface.
+
+## Before you change anything
+
+- Read [docs/architecture.md](docs/architecture.md).
+- Read the files you are about to edit and follow their existing style.
+
+## Project layout
+
+- `frontend/`: React 19 app built with Vite, written in TypeScript.
+- `backend/`: empty. No language or framework has been chosen.
+- `docs/`: project documentation.
+
+## Commands
+
+Run these inside `frontend/`:
+
+| Task | Command |
+|---|---|
+| Install dependencies | `npm install` |
+| Start the dev server | `npm run dev` |
+| Lint | `npm run lint` |
+| Test | `npm test` |
+| Production build | `npm run build` |
+
+## Atomic design
+
+- Components live in `frontend/src/components/`: `atoms`, `molecules`, `organisms`, `templates`, `pages`.
+- Import only from lower levels: `pages → templates → organisms → molecules → atoms`.
+- Atoms, molecules and templates take data through props. They do not use the Redux store or services.
+- Each component has its own folder:
+
+```
+Name/
+├── Name.Component.tsx
+├── Name.Types.ts
+├── Name.Tests.tsx
+└── index.ts
+```
+
+- Import a component through its folder: `import Avatar from '@/components/atoms/Avatar'`.
+- Style with Tailwind CSS classes. Do not add CSS Module files. Theme colours go in `src/styles/global.css` under `@theme`.
+- Padding, margin and gap use only the spacing tokens: `tight`, `element`, `card`, `section`, `page`, `nav` (for example `p-card`, `gap-element`). Do not use numbers such as `p-4`.
+- Use colour tokens such as `bg-surface` or `text-primary`, never hex values in components. Dark values are set in the `.dark` block of `global.css`.
+- API calls go in `src/services/`.
+
+## Performance
+
+- Load every page with `lazy(() => import(...))` in `src/routes/`.
+- Use `import()` for large libraries or components that are not needed on first load.
+- Images load lazily. Give only images visible on page open `loading="eager"` and, for the most important one, `fetchPriority="high"` (`priority` on `Avatar`).
+- Keep images in `src/assets/` or `public/` so the build compresses them.
+
+## Rules
+
+- Keep changes limited to what was asked.
+- Use function components and hooks.
+- Do not add a dependency or choose a backend stack without asking.
+- Never commit secrets, `.env` files, `node_modules/` or `dist/`.
+- Run `npm run lint`, `npm test` and `npm run build` before saying frontend work is done. If either fails, say so.
+- Commit or push only when asked.
+- Update `docs/architecture.md` when the structure or stack changes.

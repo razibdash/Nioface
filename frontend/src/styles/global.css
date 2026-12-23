@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+
+/* Design tokens. `static` keeps every variable available to plain CSS too. */
+@theme static {
+  /* Brand */
+  --color-primary: #4f46e5;
+  --color-on-primary: #ffffff;
+  --color-secondary: #0f766e;
+  --color-on-secondary: #ffffff;
+
+  /* Neutral */
+  --color-background: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-muted: #e4e6eb;
+  --color-text: #1c1e21;
+  --color-text-muted: #65676b;
+
+  /* Status */
+  --color-like: #be123c;
+  --color-success: #15803d;
+  --color-danger: #b91c1c;
+
+  /* Spacing, for padding, margin and gap */
+  --spacing-tight: 0.25rem; /* 4px: icon and label */
+  --spacing-element: 0.5rem; /* 8px: items in a group */
+  --spacing-card: 1rem; /* 16px: inside a card, between cards */
+  --spacing-section: 1.5rem; /* 24px: between sections */
+  --spacing-page: 2rem; /* 32px: page edges on wide screens */
+  --spacing-nav: 4rem; /* 64px: height of the mobile bottom bar */
+}
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --color-primary: #818cf8;
+  --color-on-primary: #0f1115;
+  --color-secondary: #2dd4bf;
+  --color-on-secondary: #0f1115;
+
+  --color-background: #0f1115;
+  --color-surface: #181b21;
+  --color-muted: #2c313a;
+  --color-text: #e8eaed;
+  --color-text-muted: #9ca3af;
+
+  --color-like: #fb7185;
+  --color-success: #4ade80;
+  --color-danger: #f87171;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-text font-sans;
+  }
+}

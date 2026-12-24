@@ -26,3 +26,77 @@ services:
             - dist/
         - action: rebuild
           path: ./frontend/package.json
+
+  # Backend API: http://localhost:4000
+  api:
+    build:
+      context: ./backend
+      target: prod
+    environment:
+      DATABASE_URL: &db postgresql://nioface:${POSTGRES_PASSWORD:-nioface_dev}@postgres:5432/nioface
+      REDIS_URL: redis://redis:6379
+      CORS_ORIGIN: http://localhost:8080
+      WEB_INSTANCES: ${WEB_INSTANCES:-2}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-300}
+    ports:
+      - "4000:4000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Applies database migrations once, then exits.
+  migrate:
+    build:
+      context: ./backend
+      target: build
+    command: npx prisma migrate deploy
+    environment:
+      DATABASE_URL: *db
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: nioface
+      # Local development only. Set POSTGRES_PASSWORD for anything public.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nioface_dev}
+      POSTGRES_DB: nioface
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nioface -d nioface"]
+      interval: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:8-alpine
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 20
+    restart: unless-stopped
+
+  # Load test: docker compose --profile load run --rm k6
+  k6:
+    profiles: [load]
+    image: grafana/k6
+    command: run /scripts/users.js
+    environment:
+      BASE_URL: http://api:4000
+    volumes:
+      - ./backend/tests/load:/scripts:ro
+
+volumes:
+  postgres-data:
+

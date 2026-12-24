@@ -2,7 +2,7 @@
 
 ## Overview
 
-Nioface is a social media site. Planned features: posts, feed, likes, comments, shares, stories, chat, profiles, follow or friends, notifications and search.
+Nioface is a social media site. Verified campus students can also join challenges sponsored by local businesses ([business model](business-model.md), [product plan](product-plan.md)). Planned features: posts, feed, likes, comments, shares, stories, chat, profiles, follow or friends, notifications and search.
 
 The frontend structure is in place. The features are not built yet.
 
@@ -53,7 +53,9 @@ The production web server must be set up to send the `.br` and `.gz` files.
 
 ## Backend
 
-`backend/` is empty. Node.js with Express, PostgreSQL and Socket.IO has been proposed but not agreed.
+Express 5, TypeScript, PostgreSQL with Prisma, Redis, PM2. Feature folders are in `backend/src/features/`. Only `users` (read-only) is built; the others are empty.
+
+Kafka, search and the rest of the scaling plan are in [system design](system-design.md).
 
 ## Suggested build order
 
@@ -63,7 +65,3 @@ The production web server must be set up to send the `.br` and `.gz` files.
 4. Chat
 5. Stories
 
-## Open questions
-
-- Who is the site for?
-- Which backend stack and database will it use?

@@ -1,8 +1,8 @@
 import Icon from '@/components/atoms/Icon'
 import type { ThemeToggleProps } from './ThemeToggle.Types'
 
-export default function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
-  const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+export default function ThemeToggle({ theme, onToggle, label: custom }: ThemeToggleProps) {
+  const label = custom ?? (theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode')
 
   return (
     <button

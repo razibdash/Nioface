@@ -6,9 +6,11 @@ services:
       target: prod
     ports:
       - "8080:80"
+    depends_on:
+      - api
     restart: unless-stopped
 
-  # Development with hot reload: http://localhost:5174
+  # Development with hot reload: http://localhost:5173
   dev:
     profiles: [dev]
     build:
@@ -16,6 +18,10 @@ services:
       target: dev
     ports:
       - "5173:5173"
+    environment:
+      API_PROXY_TARGET: http://api:4000
+    depends_on:
+      - api
     develop:
       watch:
         - action: sync
@@ -39,8 +45,16 @@ services:
       WEB_INSTANCES: ${WEB_INSTANCES:-2}
       LOG_LEVEL: ${LOG_LEVEL:-info}
       RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-300}
+      # The website in front of the API is one proxy.
+      TRUST_PROXY: 1
+      # Email settings come from the .env file next to this one.
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-465}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
     ports:
-      - "4000:4000"
+      # Only this computer. The website reaches the API inside Docker.
+      - "127.0.0.1:4000:4000"
     depends_on:
       migrate:
         condition: service_completed_successfully

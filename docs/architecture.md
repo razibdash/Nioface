@@ -16,6 +16,7 @@ The frontend structure is in place. The features are not built yet.
 | State | Redux Toolkit |
 | Routing | React Router |
 | Styling | Tailwind CSS 4 |
+| Languages | react-i18next: Bangla (default) and English. User posts are not translated |
 | Tests | Vitest, Testing Library |
 | Linting | Oxlint |
 
@@ -26,6 +27,7 @@ frontend/src/
 ├── config/        Environment values and constants
 ├── context/       React contexts
 ├── hooks/         Shared hooks
+├── i18n/          Translation setup and text in each language
 ├── mocks/         Sample data
 ├── routes/        Route list
 ├── services/      API calls
@@ -37,6 +39,23 @@ frontend/src/
 ```
 
 Component rules are in [AGENT.md](../AGENT.md). `@/` points to `src/`.
+
+## Sign-in and security
+
+| Topic | How |
+|---|---|
+| Sessions | Random token in an `HttpOnly`, `SameSite=Lax` cookie (`Secure` in production). Redis holds only its hash, for 7 days |
+| Passwords | argon2id (built into Node), 8 characters or more, common ones refused |
+| Email check | 6-digit code, 15 minutes, 5 guesses. An account is created only after it |
+| Forged requests | Changes need the `X-Requested-With: nioface` header |
+| Guessing | Rate limit per IP on `/api/v1/auth`, and a pause after repeated wrong passwords |
+| Privacy | Sign-up and reset answer the same whether or not the email has an account |
+| Campus badge | Student account with a `.edu` or `.ac` email address |
+| Access | `requireAuth` in the API. Route guards in the app only decide what to show |
+
+The app calls the API at `/api` on its own address (Vite proxy in development, nginx in production).
+
+Before the site is public: set up email (without `SMTP_HOST`, codes are only written to the log), serve over HTTPS, and set a strong `POSTGRES_PASSWORD`.
 
 ## Performance
 
@@ -53,7 +72,7 @@ The production web server must be set up to send the `.br` and `.gz` files.
 
 ## Backend
 
-Express 5, TypeScript, PostgreSQL with Prisma, Redis, PM2. Feature folders are in `backend/src/features/`. Only `users` (read-only) is built; the others are empty.
+Express 5, TypeScript, PostgreSQL with Prisma, Redis, PM2. Feature folders are in `backend/src/features/`. `auth` and `users` (read-only) are built; the others are empty.
 
 Kafka, search and the rest of the scaling plan are in [system design](system-design.md).
 

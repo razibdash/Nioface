@@ -1,8 +1,7 @@
 import type { ReactNode } from 'react'
 
 export type ProfileLayoutProps = {
-  header: ReactNode
-  /** Leave out to let the content use the full width. */
-  sidebar?: ReactNode
+  /** Who this is, with the main actions. Stays in view on wide screens. */
+  aside: ReactNode
   children: ReactNode
 }

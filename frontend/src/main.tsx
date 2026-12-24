@@ -5,6 +5,7 @@ import { RouterProvider } from 'react-router/dom'
 import ThemeProvider from '@/context/ThemeProvider'
 import { router } from '@/routes'
 import { store } from '@/store'
+import '@/i18n'
 import '@/styles/global.css'
 
 createRoot(document.getElementById('root')!).render(

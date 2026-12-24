@@ -3,7 +3,7 @@ import Icon from '@/components/atoms/Icon'
 import Input from '@/components/atoms/Input'
 import type { SearchBarProps } from './SearchBar.Types'
 
-export default function SearchBar({ onSearch }: SearchBarProps) {
+export default function SearchBar({ onSearch, placeholder = 'Search Nioface' }: SearchBarProps) {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const query = new FormData(event.currentTarget).get('query')
@@ -17,7 +17,7 @@ export default function SearchBar({ onSearch }: SearchBarProps) {
       className="flex items-center gap-element rounded-full bg-muted px-card py-element focus-within:ring-2 focus-within:ring-primary"
     >
       <Icon name="search" />
-      <Input type="search" name="query" placeholder="Search Nioface" aria-label="Search Nioface" />
+      <Input type="search" name="query" placeholder={placeholder} aria-label={placeholder} />
     </form>
   )
 }

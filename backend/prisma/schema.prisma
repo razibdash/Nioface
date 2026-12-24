@@ -7,10 +7,22 @@ datasource db {
   provider = "postgresql"
 }
 
+enum AccountType {
+  STUDENT
+  GENERAL
+  BUSINESS
+}
+
 model User {
   id        String   @id @default(uuid(7)) @db.Uuid
   email     String   @unique
   name      String
+  /// Empty for accounts that cannot sign in, such as load-test users.
+  passwordHash     String?     @map("password_hash")
+  accountType      AccountType @default(GENERAL) @map("account_type")
+  birthDate        DateTime?   @map("birth_date") @db.Date
+  /// Set when a student proved a university email address.
+  campusVerifiedAt DateTime?   @map("campus_verified_at") @db.Timestamptz(3)
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
 

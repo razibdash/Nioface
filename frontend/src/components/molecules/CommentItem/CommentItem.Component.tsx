@@ -4,7 +4,7 @@ import Text from '@/components/atoms/Text'
 import TimeAgo from '@/components/atoms/TimeAgo'
 import type { CommentItemProps } from './CommentItem.Types'
 
-export default function CommentItem({ name, avatarUrl, text, date, onReply }: CommentItemProps) {
+export default function CommentItem({ name, avatarUrl, text, date, onReply, language }: CommentItemProps) {
   return (
     <div className="flex items-start gap-element">
       <Avatar name={name} src={avatarUrl} size={32} />
@@ -14,10 +14,12 @@ export default function CommentItem({ name, avatarUrl, text, date, onReply }: Co
           <Text size="sm">{text}</Text>
         </div>
         <div className="flex items-center gap-element">
-          <TimeAgo date={date} />
-          <Button variant="ghost" size="sm" onClick={onReply}>
-            Reply
-          </Button>
+          <TimeAgo date={date} language={language} />
+          {onReply && (
+            <Button variant="ghost" size="sm" onClick={onReply}>
+              Reply
+            </Button>
+          )}
         </div>
       </div>
     </div>

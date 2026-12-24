@@ -3,5 +3,7 @@ export type CommentItemProps = {
   avatarUrl?: string
   text: string
   date: string
-  onReply: () => void
+  /** Leave out to hide the reply button. */
+  onReply?: () => void
+  language?: string
 }

@@ -3,6 +3,18 @@ import { mockPhoto } from './photo'
 
 export const mockPosts: Post[] = [
   {
+    id: 'p4',
+    authorId: '4',
+    text: 'Students get a free cha with any snack this week.',
+    imageUrl: mockPhoto('#c7361d', '#f2b705'),
+    createdAt: '2026-12-23T10:00:00Z',
+    likes: 210,
+    comments: 18,
+    shares: 7,
+    liked: false,
+    saved: false,
+  },
+  {
     id: 'p1',
     authorId: '1',
     text: 'Ajker bikel ta darun chilo!',

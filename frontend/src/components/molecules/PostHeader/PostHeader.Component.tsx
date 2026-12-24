@@ -5,7 +5,7 @@ import TimeAgo from '@/components/atoms/TimeAgo'
 import VerifiedMark from '@/components/atoms/VerifiedMark'
 import type { PostHeaderProps } from './PostHeader.Types'
 
-export default function PostHeader({ name, avatarUrl, verified, date, onMore }: PostHeaderProps) {
+export default function PostHeader({ name, avatarUrl, verified, date, onMore, moreLabel = 'Post options', language }: PostHeaderProps) {
   return (
     <div className="flex items-center gap-element">
       <Avatar name={name} src={avatarUrl} />
@@ -14,9 +14,9 @@ export default function PostHeader({ name, avatarUrl, verified, date, onMore }: 
           <span className="truncate">{name}</span>
           {verified && <VerifiedMark />}
         </p>
-        <TimeAgo date={date} />
+        <TimeAgo date={date} language={language} />
       </div>
-      <IconButton label="Post options" onClick={onMore}>
+      <IconButton label={moreLabel} onClick={onMore}>
         <Icon name="more" />
       </IconButton>
     </div>

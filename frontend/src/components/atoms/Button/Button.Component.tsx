@@ -1,6 +1,7 @@
 import type { ButtonProps } from './Button.Types'
 
 const variants = {
+  action: 'bg-action text-on-action hover:opacity-90',
   primary: 'bg-primary text-on-primary hover:opacity-90',
   secondary: 'bg-secondary text-on-secondary hover:opacity-90',
   ghost: 'bg-transparent text-text hover:bg-muted',

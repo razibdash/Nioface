@@ -42,9 +42,10 @@ Name/
 
 - Import a component through its folder: `import Avatar from '@/components/atoms/Avatar'`.
 - Style with Tailwind CSS classes. Do not add CSS Module files. Theme colours go in `src/styles/global.css` under `@theme`.
-- Padding, margin and gap use only the spacing tokens: `tight`, `element`, `card`, `section`, `page`, `nav` (for example `p-card`, `gap-element`). Do not use numbers such as `p-4`.
+- Padding, margin and gap use only the spacing tokens: `tight`, `element`, `card`, `section`, `page`, `nav`, `rail` (for example `p-card`, `gap-element`). Do not use numbers such as `p-4`.
 - Use colour tokens such as `bg-surface` or `text-primary`, never hex values in components. Dark values are set in the `.dark` block of `global.css`.
 - API calls go in `src/services/`.
+- Interface text goes in both `src/i18n/locales/bn.ts` and `en.ts`, and is read with `useTranslation`. Atoms and molecules receive it as props.
 
 ## Performance
 

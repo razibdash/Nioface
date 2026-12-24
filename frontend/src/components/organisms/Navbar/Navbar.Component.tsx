@@ -1,52 +1,90 @@
+import { useTranslation } from 'react-i18next'
 import { Link, NavLink } from 'react-router'
-import Avatar from '@/components/atoms/Avatar'
 import Icon, { type IconName } from '@/components/atoms/Icon'
+import Logo from '@/components/atoms/Logo'
 import SearchBar from '@/components/molecules/SearchBar'
 import type { NavbarProps } from './Navbar.Types'
 
-const links: { to: string; label: string; icon: IconName }[] = [
-  { to: '/', label: 'Home', icon: 'home' },
-  { to: '/friends', label: 'Friends', icon: 'friends' },
-  { to: '/chat', label: 'Chat', icon: 'chat' },
-  { to: '/notifications', label: 'Notifications', icon: 'bell' },
+type NavItem = { to: string; key: 'home' | 'challenges' | 'post' | 'chat' | 'me' | 'friends' | 'notifications'; icon: IconName }
+
+const menu: NavItem[] = [
+  { to: '/', key: 'home', icon: 'home' },
+  { to: '/challenges', key: 'challenges', icon: 'ticket' },
+  { to: '/new', key: 'post', icon: 'plus' },
+  { to: '/chat', key: 'chat', icon: 'chat' },
+  { to: '/profile', key: 'me', icon: 'user' },
 ]
 
-export default function Navbar({ user, actions }: NavbarProps) {
+const shortcuts: NavItem[] = [
+  { to: '/friends', key: 'friends', icon: 'friends' },
+  { to: '/notifications', key: 'notifications', icon: 'bell' },
+]
+
+export default function Navbar({ actions }: NavbarProps) {
+  const { t } = useTranslation()
+
   return (
-    <header className="sticky top-0 z-10 border-b border-muted bg-surface">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-card px-card py-element">
-        <Link to="/" className="text-2xl font-bold text-primary">
-          Nioface
-        </Link>
-
-        <div className="hidden w-64 lg:block">
-          <SearchBar />
-        </div>
-
-        <nav
-          aria-label="Main"
-          className="fixed inset-x-0 bottom-0 flex h-nav items-center justify-around border-t border-muted bg-surface md:static md:h-auto md:justify-center md:gap-element md:border-t-0"
-        >
-          {links.map((link) => (
-            <NavLink
-              key={link.to}
-              to={link.to}
-              aria-label={link.label}
-              title={link.label}
-              className="rounded-lg px-card py-element text-text-muted hover:bg-muted aria-[current=page]:text-primary"
-            >
-              <Icon name={link.icon} />
-            </NavLink>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-element">
-          {actions}
-          <Link to="/profile" aria-label="Your profile" className="rounded-full">
-            <Avatar name={user.name} src={user.avatarUrl} size={36} priority />
+    <>
+      <header className="sticky top-0 z-10 bg-background">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-element px-card py-element">
+          {/* The side rail already shows the mark on wider screens. */}
+          <Link to="/" className="md:hidden">
+            <Logo withName />
           </Link>
+          <span className="hidden font-heading text-2xl font-extrabold md:block">Nioface</span>
+
+          <div className="hidden w-64 lg:block">
+            <SearchBar placeholder={t('search')} />
+          </div>
+
+          <div className="flex items-center gap-element">
+            {actions}
+            {shortcuts.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                aria-label={t(`nav.${item.key}`)}
+                title={t(`nav.${item.key}`)}
+                className="rounded-full p-element text-text-muted hover:bg-muted aria-[current=page]:text-primary"
+              >
+                <Icon name={item.icon} />
+              </NavLink>
+            ))}
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+
+      {/* A bottom bar on phones, a side rail on wider screens. */}
+      <nav
+        aria-label={t('nav.main')}
+        className="fixed inset-x-0 bottom-0 z-20 flex h-nav items-center justify-around border-t border-muted bg-surface md:inset-y-0 md:right-auto md:h-auto md:w-rail md:flex-col md:justify-start md:gap-element md:border-t-0 md:border-r md:py-card"
+      >
+        <Link to="/" className="hidden md:block">
+          <Logo />
+        </Link>
+        {menu.map((item) =>
+          item.key === 'post' ? (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              aria-label={t('nav.newPost')}
+              className="flex size-13 items-center justify-center rounded-2xl bg-action text-on-action md:h-16 md:w-18 md:flex-col md:bg-transparent md:text-text-muted md:hover:bg-muted md:aria-[current=page]:bg-muted md:aria-[current=page]:text-primary"
+            >
+              <Icon name={item.icon} />
+              <span className="hidden text-xs font-semibold md:block">{t('nav.post')}</span>
+            </NavLink>
+          ) : (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className="flex min-h-12 min-w-14 flex-col items-center justify-center rounded-2xl text-xs font-semibold text-text-muted hover:bg-muted aria-[current=page]:text-primary md:h-16 md:w-18 md:aria-[current=page]:bg-muted"
+            >
+              <Icon name={item.icon} />
+              <span>{t(`nav.${item.key}`)}</span>
+            </NavLink>
+          ),
+        )}
+      </nav>
+    </>
   )
 }

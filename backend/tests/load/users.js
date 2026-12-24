@@ -16,8 +16,19 @@ export const options = {
   },
 }
 
-export default function () {
-  const response = http.get(`${base}/api/v1/users?limit=20`)
+// The member list needs a session. This signs in once, with the account the seed makes.
+export function setup() {
+  const response = http.post(
+    `${base}/api/v1/auth/login`,
+    JSON.stringify({ email: 'demo@gmail.com', password: '12345678' }),
+    { headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'nioface' } },
+  )
+  check(response, { 'signed in': (r) => r.status === 200 })
+  return { sid: response.cookies.sid[0].value }
+}
+
+export default function ({ sid }) {
+  const response = http.get(`${base}/api/v1/users?limit=20`, { headers: { Cookie: `sid=${sid}` } })
   check(response, { 'status is 200': (r) => r.status === 200 })
   sleep(1)
 }

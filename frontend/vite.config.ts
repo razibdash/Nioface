@@ -5,6 +5,8 @@ import { ViteImageOptimizer } from 'vite-plugin-image-optimizer'
 import { defineConfig } from 'vitest/config'
 import compress from './build/compress.ts'
 
+const apiTarget = process.env.API_PROXY_TARGET ?? 'http://localhost:4000'
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
@@ -34,6 +36,9 @@ export default defineConfig({
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
+  // The API appears under the same address as the app, as it does in production.
+  server: { proxy: { '/api': { target: apiTarget, xfwd: true } } },
+  preview: { proxy: { '/api': { target: apiTarget, xfwd: true } } },
   test: {
     environment: 'jsdom',
     include: ['src/**/*.Tests.{ts,tsx}'],

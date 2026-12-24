@@ -3,22 +3,60 @@
 /* Design tokens. `static` keeps every variable available to plain CSS too. */
 @theme static {
   /* Brand */
-  --color-primary: #4f46e5;
+  --color-primary: #2743c4;
   --color-on-primary: #ffffff;
-  --color-secondary: #0f766e;
+  --color-secondary: #0e6b5c;
   --color-on-secondary: #ffffff;
 
+  /* Campus pass, coins and won tickets */
+  --color-pass: #14213d;
+  --color-on-pass: #ffffff;
+  --color-pass-muted: #33436b;
+  --color-gold: #f2b705;
+  --color-on-gold: #14213d;
+  --color-stub: #fff4cc;
+  --color-stub-line: #14213d;
+
+  /* Logo, the same in light and dark */
+  --color-brand: #2743c4;
+  --color-on-brand: #ffffff;
+
+  /* Solid buttons with white text */
+  --color-action: #2743c4;
+  --color-on-action: #ffffff;
+
   /* Neutral */
-  --color-background: #f5f6f8;
+  --color-background: #f3f5f2;
   --color-surface: #ffffff;
-  --color-muted: #e4e6eb;
-  --color-text: #1c1e21;
-  --color-text-muted: #65676b;
+  --color-muted: #e3e7e1;
+  --color-text: #14213d;
+  --color-text-muted: #4a5573;
 
   /* Status */
-  --color-like: #be123c;
+  --color-like: #c7361d;
   --color-success: #15803d;
   --color-danger: #b91c1c;
+
+  /* Page loader */
+  --animate-tear: tear 1.4s ease-in-out infinite;
+  --animate-appear: appear 0.2s ease-out 0.15s both;
+
+  @keyframes tear {
+    0%,
+    100% {
+      transform: none;
+    }
+    45%,
+    60% {
+      transform: translate(8px, -3px) rotate(14deg);
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
 
   /* Spacing, for padding, margin and gap */
   --spacing-tight: 0.25rem; /* 4px: icon and label */
@@ -27,6 +65,11 @@
   --spacing-section: 1.5rem; /* 24px: between sections */
   --spacing-page: 2rem; /* 32px: page edges on wide screens */
   --spacing-nav: 4rem; /* 64px: height of the mobile bottom bar */
+  --spacing-rail: 6rem; /* 96px: width of the side rail */
+
+  /* Fonts, both cover Bangla and Latin */
+  --font-sans: 'Hind Siliguri', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Anek Bangla', 'Hind Siliguri', ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
@@ -36,18 +79,22 @@
 .dark {
   color-scheme: dark;
 
-  --color-primary: #818cf8;
-  --color-on-primary: #0f1115;
+  --color-primary: #8ea2ff;
+  --color-on-primary: #0e1424;
   --color-secondary: #2dd4bf;
-  --color-on-secondary: #0f1115;
+  --color-on-secondary: #0e1424;
+  --color-action: #4a63e0;
+  --color-pass: #1e2a4c;
+  --color-stub: #2c2716;
+  --color-stub-line: #f2b705;
 
-  --color-background: #0f1115;
-  --color-surface: #181b21;
-  --color-muted: #2c313a;
-  --color-text: #e8eaed;
-  --color-text-muted: #9ca3af;
+  --color-background: #0e1424;
+  --color-surface: #172036;
+  --color-muted: #2a3552;
+  --color-text: #e9edf6;
+  --color-text-muted: #a3adc6;
 
-  --color-like: #fb7185;
+  --color-like: #ff7a66;
   --color-success: #4ade80;
   --color-danger: #f87171;
 }
@@ -55,5 +102,11 @@
 @layer base {
   body {
     @apply bg-background text-text font-sans;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
   }
 }

@@ -7,13 +7,12 @@ const units: [Intl.RelativeTimeFormatUnit, number][] = [
   ['minute', 60],
 ]
 
-const relative = new Intl.RelativeTimeFormat('en', { numeric: 'auto' })
-
-export function formatTimeAgo(date: string, now = Date.now()): string {
+export function formatTimeAgo(date: string, now = Date.now(), language = 'en'): string {
+  const relative = new Intl.RelativeTimeFormat(language, { numeric: 'auto' })
   const seconds = Math.round((now - new Date(date).getTime()) / 1000)
 
   for (const [unit, size] of units) {
     if (seconds >= size) return relative.format(-Math.floor(seconds / size), unit)
   }
-  return 'just now'
+  return language === 'bn' ? 'এইমাত্র' : 'just now'
 }

@@ -5,7 +5,7 @@ import Input from '@/components/atoms/Input'
 import type { MessageInputProps } from './MessageInput.Types'
 
 /** Used to send chat messages and to write comments. */
-export default function MessageInput({ placeholder = 'Write a message', onSend }: MessageInputProps) {
+export default function MessageInput({ placeholder = 'Write a message', sendLabel = 'Send', onSend }: MessageInputProps) {
   const [text, setText] = useState('')
 
   function handleSubmit(event: FormEvent) {
@@ -26,7 +26,7 @@ export default function MessageInput({ placeholder = 'Write a message', onSend }
         placeholder={placeholder}
         aria-label={placeholder}
       />
-      <IconButton type="submit" label="Send" disabled={!text.trim()}>
+      <IconButton type="submit" label={sendLabel} disabled={!text.trim()}>
         <Icon name="send" />
       </IconButton>
     </form>

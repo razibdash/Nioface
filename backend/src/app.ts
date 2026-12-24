@@ -3,10 +3,12 @@ import express from 'express'
 import helmet from 'helmet'
 import { pinoHttp } from 'pino-http'
 import { env } from './config/env.js'
+import { authRouter } from './features/auth/index.js'
 import { usersRouter } from './features/users/index.js'
 import { logger } from './lib/logger.js'
 import { prisma } from './lib/prisma.js'
 import { redis } from './lib/redis.js'
+import { requireCsrfHeader } from './middleware/csrf.js'
 import { errorHandler, notFound } from './middleware/errors.js'
 import { createRateLimit } from './middleware/rateLimit.js'
 
@@ -42,6 +44,8 @@ export function createApp() {
   })
 
   app.use('/api', createRateLimit())
+  app.use('/api', requireCsrfHeader)
+  app.use('/api/v1/auth', createRateLimit(env.AUTH_RATE_LIMIT_PER_MINUTE, 'rl:auth:'), authRouter)
   app.use('/api/v1/users', usersRouter)
 
   app.use(notFound)

@@ -1,0 +1,2 @@
+# Secrets that Docker Compose reads.
+.env

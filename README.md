@@ -83,3 +83,25 @@ docker compose exec api npx pm2 monit
 - [Docker](docs/docker.md)
 - [Performance](docs/performance.md)
 - [Rules for AI agents](AGENT.md)
+
+## Sign in locally
+
+Sign-up and password reset send a 6-digit code by email.
+
+### Sending real email
+
+1. With Gmail, turn on 2-Step Verification, then create an app password in your Google account.
+2. Copy `.env.example` to `.env` in the project folder and fill in `SMTP_USER` and `SMTP_PASS`.
+3. Restart the API: `docker compose up -d api`.
+
+For `npm run dev` in `backend/`, put the same values in `backend/.env`.
+
+### Without email
+
+When `SMTP_HOST` is empty, the codes are written to the API log:
+
+```bash
+docker compose logs api | grep mail
+```
+
+`npm run db:seed` in `backend/` also creates an account for testing: `demo@gmail.com` / `12345678`. The password is very weak, so never create this account on a public server (the seed skips it when `NODE_ENV=production`). The k6 load test signs in with it.

@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 import Avatar from '@/components/atoms/Avatar'
 import Button from '@/components/atoms/Button'
 import Card from '@/components/atoms/Card'
@@ -6,6 +7,7 @@ import TextArea from '@/components/atoms/TextArea'
 import type { PostComposerProps } from './PostComposer.Types'
 
 export default function PostComposer({ name, avatarUrl, onPost }: PostComposerProps) {
+  const { t } = useTranslation()
   const [text, setText] = useState('')
 
   function handleSubmit(event: FormEvent) {
@@ -24,13 +26,13 @@ export default function PostComposer({ name, avatarUrl, onPost }: PostComposerPr
             rows={2}
             value={text}
             onChange={(event) => setText(event.target.value)}
-            placeholder={`What's on your mind, ${name}?`}
-            aria-label="New post"
+            placeholder={t('post.prompt', { name })}
+            aria-label={t('nav.newPost')}
           />
         </div>
         <div className="flex justify-end">
           <Button type="submit" size="sm" disabled={!text.trim()}>
-            Post
+            {t('nav.post')}
           </Button>
         </div>
       </form>

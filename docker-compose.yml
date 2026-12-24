@@ -15,7 +15,7 @@ services:
       context: ./frontend
       target: dev
     ports:
-      - "5174:5173"
+      - "5173:5173"
     develop:
       watch:
         - action: sync

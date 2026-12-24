@@ -25,10 +25,12 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
 export const apiGet = <T>(path: string) => request<T>(path)
 
-export const apiPost = <T>(path: string, body: object = {}) =>
+/** A request that changes something. The API refuses it without `X-Requested-With`, which other sites cannot send. */
+export const apiSend = <T>(method: 'POST' | 'PUT' | 'DELETE', path: string, body?: object, headers?: Record<string, string>) =>
   request<T>(path, {
-    method: 'POST',
-    // The API refuses changes without the second header, which other sites cannot send.
-    headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'nioface' },
-    body: JSON.stringify(body),
+    method,
+    headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'nioface', ...headers },
+    body: body && JSON.stringify(body),
   })
+
+export const apiPost = <T>(path: string, body: object = {}) => apiSend<T>('POST', path, body)

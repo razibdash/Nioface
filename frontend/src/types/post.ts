@@ -1,3 +1,5 @@
+import type { AccountType } from './account'
+
 export type Comment = {
   id: string
   /** Who wrote it. */
@@ -9,14 +11,15 @@ export type Comment = {
 
 export type Post = {
   id: string
-  authorId: string
   text: string
-  imageUrl?: string
   /** ISO date string. */
   createdAt: string
+  author: { id: string; name: string; accountType: AccountType; verified: boolean }
   likes: number
   comments: number
-  shares: number
   liked: boolean
-  saved: boolean
+  /** Written by the signed-in person. */
+  mine: boolean
 }
+
+export type FeedPage = { items: Post[]; nextCursor: string | null }

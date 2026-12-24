@@ -5,5 +5,7 @@ export type PostHeaderProps = {
   avatarUrl?: string
   verified?: boolean
   date: string
-  onMore: () => void
+  onMore?: () => void
+  /** Where the name leads. */
+  href?: string
 }

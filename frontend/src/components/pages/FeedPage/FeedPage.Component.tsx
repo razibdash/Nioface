@@ -1,11 +1,13 @@
-import Avatar from '@/components/atoms/Avatar'
-import Accordion from '@/components/molecules/Accordion'
-import { mockUsers } from '@/mocks/users'
+import { useTranslation } from 'react-i18next'
+import PostList from '@/components/organisms/PostList'
 
 export default function FeedPage() {
-  return mockUsers.map((user) => (
-    <Accordion key={user.id} title={user.name}>
-      <Avatar name={user.name} src={user.avatarUrl} />
-    </Accordion>
-  ))
+  const { t } = useTranslation()
+
+  return (
+    <>
+      <h1 className="text-xl font-bold">{t('post.latest')}</h1>
+      <PostList composer />
+    </>
+  )
 }

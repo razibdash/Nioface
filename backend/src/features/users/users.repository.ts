@@ -3,9 +3,10 @@ import { prisma } from '../../lib/prisma.js'
 
 // Only public fields. Email stays private.
 const publicFields = { id: true, name: true, createdAt: true } as const
+const profileFields = { ...publicFields, accountType: true, campusVerifiedAt: true } as const
 
 export function findById(id: string) {
-  return prisma.user.findUnique({ where: { id }, select: publicFields })
+  return prisma.user.findUnique({ where: { id }, select: profileFields })
 }
 
 // UUIDv7 ids grow with time, so ordering by id is ordering by sign-up.

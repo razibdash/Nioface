@@ -11,6 +11,12 @@ const bn = {
     notifications: 'নোটিফিকেশন',
   },
   post: {
+    loading: 'পোস্ট আসছে',
+    latest: 'সাম্প্রতিক পোস্ট',
+    delete: 'পোস্ট মুছুন',
+    confirmDelete: 'পোস্টটি মুছে ফেলবেন?',
+    loadFailed: 'পোস্ট আনা যায়নি।',
+    retry: 'আবার চেষ্টা করুন',
     options: 'পোস্টের অপশন',
     photoBy: '{{name}}-এর দেওয়া ছবি',
     like: 'লাইক',

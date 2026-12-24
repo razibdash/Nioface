@@ -22,17 +22,21 @@ export default function PostActions(props: PostActionsProps) {
         </IconButton>
         <Count value={props.comments} language={language} />
       </span>
-      <span className="flex items-center gap-tight">
-        <IconButton label={labels.share} onClick={props.onShare}>
-          <Icon name="share" />
-        </IconButton>
-        <Count value={props.shares} language={language} />
-      </span>
-      <span className="ml-auto">
-        <IconButton label={labels.save} aria-pressed={props.saved} onClick={props.onSave}>
-          <Icon name="bookmark" />
-        </IconButton>
-      </span>
+      {props.onShare && (
+        <span className="flex items-center gap-tight">
+          <IconButton label={labels.share} onClick={props.onShare}>
+            <Icon name="share" />
+          </IconButton>
+          <Count value={props.shares ?? 0} language={language} />
+        </span>
+      )}
+      {props.onSave && (
+        <span className="ml-auto">
+          <IconButton label={labels.save} aria-pressed={props.saved} onClick={props.onSave}>
+            <Icon name="bookmark" />
+          </IconButton>
+        </span>
+      )}
     </div>
   )
 }

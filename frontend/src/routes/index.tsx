@@ -1,7 +1,7 @@
 import { createBrowserRouter } from 'react-router'
 import AppLayout from './AppLayout'
 import { GuestOnly, RequireAuth } from './guards'
-import { ComingSoonPage, FeedPage, ForgotPasswordPage, LoginPage, ProfilePage, SignupPage } from './lazyPages'
+import { ComingSoonPage, FeedPage, ForgotPasswordPage, LoginPage, NewPostPage, ProfilePage, SignupPage } from './lazyPages'
 import SessionRoot from './SessionRoot'
 
 export const router = createBrowserRouter([
@@ -24,7 +24,7 @@ export const router = createBrowserRouter([
             children: [
               { path: '/', element: <FeedPage /> },
               { path: '/challenges', element: <ComingSoonPage title="challenges" /> },
-              { path: '/new', element: <ComingSoonPage title="newPost" /> },
+              { path: '/new', element: <NewPostPage /> },
               { path: '/friends', element: <ComingSoonPage title="friends" /> },
               { path: '/chat', element: <ComingSoonPage title="chat" /> },
               { path: '/notifications', element: <ComingSoonPage title="notifications" /> },

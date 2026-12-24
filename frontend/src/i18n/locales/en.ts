@@ -14,6 +14,12 @@ const en: typeof bn = {
     notifications: 'Notifications',
   },
   post: {
+    loading: 'Loading post',
+    latest: 'Latest posts',
+    delete: 'Delete post',
+    confirmDelete: 'Delete this post?',
+    loadFailed: 'Could not load posts.',
+    retry: 'Try again',
     options: 'Post options',
     photoBy: 'Photo posted by {{name}}',
     like: 'Like',

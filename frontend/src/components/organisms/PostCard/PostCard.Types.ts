@@ -1,13 +1,13 @@
 import type { Comment, Post } from '@/types/post'
-import type { User } from '@/types/user'
 
 export type PostCardProps = {
   post: Post
-  author: User
+  /** The author's profile. */
+  authorHref?: string
   comments?: Comment[]
+  onCommentsToggle?: (open: boolean) => void
   onAddComment: (text: string) => void
   onLike: () => void
-  onSave: () => void
-  onShare: () => void
-  onMore: () => void
+  /** Give it only for the reader's own post. */
+  onDelete?: () => void
 }

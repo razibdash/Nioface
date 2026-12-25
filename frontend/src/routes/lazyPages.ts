@@ -13,4 +13,6 @@ export const ChallengeResultPage = lazy(() => import('@/components/pages/Challen
 export const LeaderboardPage = lazy(() => import('@/components/pages/LeaderboardPage'))
 export const CoinsPage = lazy(() => import('@/components/pages/CoinsPage'))
 export const GiftCoinsPage = lazy(() => import('@/components/pages/GiftCoinsPage'))
+export const PeoplePage = lazy(() => import('@/components/pages/PeoplePage'))
+export const PersonPage = lazy(() => import('@/components/pages/PersonPage'))
 export const ProfilePage = lazy(() => import('@/components/pages/ProfilePage'))

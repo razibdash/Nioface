@@ -11,6 +11,7 @@ import { logout, logoutAll } from '@/services/authService'
 import { useAppDispatch, useAppSelector } from '@/store'
 import { api, useGetMemberQuery } from '@/store/api'
 import { useGetCoinSummaryQuery } from '@/store/coinsApi'
+import { useGetFollowStatsQuery, useSetFollowMutation } from '@/store/peopleApi'
 import { signedOut } from '@/store/slices/authSlice'
 import { formatCount, formatNumber } from '@/utils/formatNumber'
 import { levelOf } from '@/utils/levels'
@@ -22,6 +23,8 @@ export default function ProfilePage() {
   const myId = useAppSelector((state) => state.auth.account?.id ?? '')
   const { id = myId } = useParams()
   const { data: member, isLoading } = useGetMemberQuery(id)
+  const { data: follow } = useGetFollowStatsQuery(id)
+  const [setFollow] = useSetFollowMutation()
   const { busy, error, run } = useSubmit()
   const isMe = id === myId
   const { data: wallet } = useGetCoinSummaryQuery(undefined, { skip: !isMe })
@@ -67,15 +70,26 @@ export default function ProfilePage() {
       )}
     </div>
   ) : (
-    <div className="flex gap-element">
-      <Button variant="secondary" fullWidth onClick={() => navigate('/chat')}>
-        {t('profile.message')}
+    <div className="flex flex-col gap-element">
+      <Button
+        variant={follow?.isFollowing ? 'ghost' : 'action'}
+        fullWidth
+        disabled={!follow}
+        aria-pressed={follow?.isFollowing ?? false}
+        onClick={() => setFollow({ id, follow: !follow?.isFollowing })}
+      >
+        {t(follow?.isFollowing ? 'people.following' : 'profile.follow')}
       </Button>
-      {!business && (
-        <Button variant="action" fullWidth onClick={() => navigate(`/coins/gift?to=${encodeURIComponent(id)}`)}>
-          {t('coins.give')}
+      <div className="flex gap-element">
+        <Button variant="secondary" fullWidth onClick={() => navigate('/chat')}>
+          {t('profile.message')}
         </Button>
-      )}
+        {!business && (
+          <Button variant="action" fullWidth onClick={() => navigate(`/coins/gift?to=${encodeURIComponent(id)}`)}>
+            {t('coins.give')}
+          </Button>
+        )}
+      </div>
     </div>
   )
 
@@ -89,6 +103,7 @@ export default function ProfilePage() {
             verifiedLabel={member.campusVerified ? t('profile.verified') : undefined}
             stats={[
               { label: t('profile.posts'), value: short(member.stats.posts) },
+              { label: t('profile.followers'), value: follow ? short(follow.followers) : '…' },
               { label: t('profile.likes'), value: short(member.stats.likes) },
               { label: t('profile.comments'), value: short(member.stats.comments) },
             ]}

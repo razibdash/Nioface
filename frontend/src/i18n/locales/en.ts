@@ -111,6 +111,17 @@ const en: typeof bn = {
     seeHistory: 'See coin history',
     give: 'Give coins',
   },
+  people: {
+    view: 'View profile',
+    tabs: { all: 'For you', mutual: 'Mutual', new: 'New', popular: 'Popular', following: 'Following' },
+    title: 'Who to follow',
+    seeAll: 'See all',
+    mutual: '{{number}} mutual',
+    new: 'New, {{campus}}',
+    followers: '{{number}} followers',
+    following: 'Following',
+    none: 'No one here yet',
+  },
   auth: {
     welcomeBack: 'Welcome back',
     welcomeHint: 'Your campus is waiting.',
@@ -159,6 +170,7 @@ const en: typeof bn = {
     unknown: 'Something went wrong. Try again.',
   },
   profile: {
+    followers: 'Followers',
     posts: 'Posts',
     likes: 'Likes',
     comments: 'Comments',

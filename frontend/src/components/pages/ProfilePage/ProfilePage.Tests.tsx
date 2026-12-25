@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { Provider } from 'react-redux'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -54,6 +54,11 @@ describe('ProfilePage', () => {
     expect(screen.queryByRole('progressbar')).not.toBeInTheDocument()
     expect(screen.queryByRole('textbox', { name: 'New post' })).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Message' })).toBeEnabled()
+    expect(screen.getByText('Followers')).toBeInTheDocument()
+    const follow = screen.getByRole('button', { name: 'Follow' })
+    await waitFor(() => expect(follow).toBeEnabled())
+    fireEvent.click(follow)
+    expect(await screen.findByRole('button', { name: 'Following' })).toBeInTheDocument()
   })
 
   it('handles an unknown user', async () => {

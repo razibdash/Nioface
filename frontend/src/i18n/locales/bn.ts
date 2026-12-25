@@ -108,6 +108,17 @@ const bn = {
     seeHistory: 'কয়েনের হিসাব দেখুন',
     give: 'কয়েন দিন',
   },
+  people: {
+    view: 'প্রোফাইল দেখুন',
+    tabs: { all: 'আপনার জন্য', mutual: 'মিউচুয়াল', new: 'নতুন', popular: 'জনপ্রিয়', following: 'ফলো করছেন' },
+    title: 'ফলো করতে পারেন',
+    seeAll: 'সব দেখুন',
+    mutual: '{{number}} জন মিউচুয়াল',
+    new: 'নতুন, {{campus}}',
+    followers: '{{number}} ফলোয়ার',
+    following: 'ফলো করছেন',
+    none: 'এখানে এখনো কেউ নেই',
+  },
   auth: {
     welcomeBack: 'আবার স্বাগতম',
     welcomeHint: 'আপনার ক্যাম্পাস অপেক্ষা করছে।',
@@ -156,6 +167,7 @@ const bn = {
     unknown: 'কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।',
   },
   profile: {
+    followers: 'ফলোয়ার',
     posts: 'পোস্ট',
     likes: 'লাইক',
     comments: 'কমেন্ট',

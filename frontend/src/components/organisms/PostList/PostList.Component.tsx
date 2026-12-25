@@ -48,7 +48,7 @@ function FeedPost({ post }: { post: Post }) {
 }
 
 /** Posts that keep coming as the reader scrolls. */
-export default function PostList({ author, composer = false }: PostListProps) {
+export default function PostList({ author, composer = false, between }: PostListProps) {
   const { t } = useTranslation()
   const myName = useAppSelector((state) => state.auth.account?.name ?? '')
   const { data, isError, isFetching, isLoading, hasNextPage, fetchNextPage, refetch } = useGetFeedInfiniteQuery({ author })
@@ -77,7 +77,11 @@ export default function PostList({ author, composer = false }: PostListProps) {
         </>
       )}
 
-      {posts.map((post) => (
+      {posts.slice(0, 3).map((post) => (
+        <FeedPost key={post.id} post={post} />
+      ))}
+      {posts.length > 0 && between}
+      {posts.slice(3).map((post) => (
         <FeedPost key={post.id} post={post} />
       ))}
 

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useDeferredValue, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router'
 import Button from '@/components/atoms/Button'
@@ -14,6 +14,8 @@ import type { PostListProps } from './PostList.Types'
 // How often the numbers on screen are refreshed, and for how many of the latest posts.
 const REFRESH_MS = 10_000
 const REFRESH_LIMIT = 30
+// Drawn at once when posts arrive. The others follow without holding up the screen.
+const FIRST = 3
 
 /** Posts that keep coming as the reader scrolls. */
 export default function PostList({ author, campus, composer = false, between }: PostListProps) {
@@ -24,6 +26,10 @@ export default function PostList({ author, campus, composer = false, between }: 
   const { pathname, search } = useLocation()
   const from = pathname + search
   const posts = data?.pages.flatMap((page) => page.items) ?? []
+  // Lags one step behind `data`, and React draws that step in small slices.
+  const settled = useDeferredValue(data)
+  const settledCount = settled?.pages.reduce((sum, page) => sum + page.items.length, 0) ?? 0
+  const visible = posts.slice(0, Math.max(FIRST, settledCount))
 
   const onScreen = posts.slice(-REFRESH_LIMIT).map((post) => post.id).join(',')
   const [refreshCounts] = useLazyGetCountsQuery()
@@ -47,11 +53,11 @@ export default function PostList({ author, campus, composer = false, between }: 
         />
       )}
 
-      {posts.slice(0, 3).map((post) => (
+      {visible.slice(0, FIRST).map((post) => (
         <FeedPost key={post.id} post={post} />
       ))}
       {posts.length > 0 && between}
-      {posts.slice(3).map((post) => (
+      {visible.slice(FIRST).map((post) => (
         <FeedPost key={post.id} post={post} />
       ))}
 

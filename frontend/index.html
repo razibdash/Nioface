@@ -8,8 +8,11 @@
     <title>Nioface</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Does not hold up the first paint: text shows in a system font until the web font arrives. -->
     <link
       rel="stylesheet"
+      media="print"
+      onload="this.media = 'all'"
       href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap"
     />
     <script>

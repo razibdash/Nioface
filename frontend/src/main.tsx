@@ -4,9 +4,12 @@ import { Provider } from 'react-redux'
 import { RouterProvider } from 'react-router/dom'
 import ThemeProvider from '@/context/ThemeProvider'
 import { router } from '@/routes'
+import { startEarly } from '@/routes/startEarly'
 import { store } from '@/store'
 import '@/i18n'
 import '@/styles/global.css'
+
+startEarly(location.pathname, location.search)
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

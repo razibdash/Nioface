@@ -9,7 +9,22 @@ export type SignupData = {
   accountType: AccountType
 }
 
-export const getMe = () => apiGet<Account>('/v1/auth/me')
+const fetchMe = () => apiGet<Account>('/v1/auth/me')
+
+let early: Promise<Account> | null = null
+
+/** Asks before React has started. The first `getMe` takes this answer. */
+export function askWhoAmI() {
+  early = fetchMe()
+  // Handled by whoever takes it.
+  early.catch(() => {})
+}
+
+export function getMe() {
+  const answer = early ?? fetchMe()
+  early = null
+  return answer
+}
 export const signup = (data: SignupData) => apiPost<void>('/v1/auth/signup', data)
 export const verifyEmail = (email: string, password: string, code: string) =>
   apiPost<Account>('/v1/auth/verify', { email, password, code })

@@ -28,6 +28,8 @@ export default defineConfig({
           groups: [
             { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler|react-router)[\\/]/ },
             { name: 'redux', test: /node_modules[\\/](@reduxjs|redux|react-redux|immer|reselect)[\\/]/ },
+            // Small pieces that several pages share travel together, not as dozens of tiny files.
+            { name: 'shared', test: /[\\/]src[\\/]/, minShareCount: 3, includeDependenciesRecursively: false },
           ],
         },
       },

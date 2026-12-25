@@ -1,51 +1,22 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import Button from '@/components/atoms/Button'
 import EmptyState from '@/components/molecules/EmptyState'
 import LoadMore from '@/components/molecules/LoadMore'
 import PostSkeleton from '@/components/molecules/PostSkeleton'
-import PostCard from '@/components/organisms/PostCard'
+import FeedPost from '@/components/organisms/FeedPost'
 import PostComposer from '@/components/organisms/PostComposer'
 import { useAppSelector } from '@/store'
 import {
-  useAddCommentMutation,
   useCreatePostMutation,
-  useDeletePostMutation,
-  useGetCommentsQuery,
   useGetFeedInfiniteQuery,
   useLazyGetCountsQuery,
-  useSetLikeMutation,
 } from '@/store/api'
-import type { Post } from '@/types/post'
 import type { PostListProps } from './PostList.Types'
 
 // How often the numbers on screen are refreshed, and for how many of the latest posts.
 const REFRESH_MS = 10_000
 const REFRESH_LIMIT = 30
-
-function FeedPost({ post }: { post: Post }) {
-  const { t } = useTranslation()
-  const [showComments, setShowComments] = useState(false)
-  const { data: comments } = useGetCommentsQuery(post.id, { skip: !showComments })
-  const [setLike] = useSetLikeMutation()
-  const [addComment] = useAddCommentMutation()
-  const [deletePost] = useDeletePostMutation()
-
-  return (
-    // The browser skips drawing posts that are far off screen, so long lists stay smooth.
-    <div className="[contain-intrinsic-size:auto_12rem] [content-visibility:auto]">
-      <PostCard
-        post={post}
-        authorHref={`/users/${post.author.id}`}
-        comments={comments}
-        onCommentsToggle={setShowComments}
-        onAddComment={(text) => addComment({ postId: post.id, text })}
-        onLike={() => setLike({ id: post.id, liked: !post.liked })}
-        onDelete={post.mine ? () => window.confirm(t('post.confirmDelete')) && deletePost(post.id) : undefined}
-      />
-    </div>
-  )
-}
 
 /** Posts that keep coming as the reader scrolls. */
 export default function PostList({ author, composer = false, between }: PostListProps) {

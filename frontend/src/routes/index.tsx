@@ -17,6 +17,7 @@ import {
   PeoplePage,
   PersonPage,
   ProfilePage,
+  SearchPage,
   SignupPage,
 } from './lazyPages'
 import SessionRoot from './SessionRoot'
@@ -52,6 +53,7 @@ export const router = createBrowserRouter([
               { path: '/chat', element: <ComingSoonPage title="chat" /> },
               { path: '/notifications', element: <NotificationsPage /> },
               { path: '/people/:id', element: <PersonPage /> },
+              { path: '/search', element: <SearchPage /> },
               { path: '/profile', element: <ProfilePage /> },
               { path: '/users/:id', element: <ProfilePage /> },
             ],

@@ -16,4 +16,5 @@ export const GiftCoinsPage = lazy(() => import('@/components/pages/GiftCoinsPage
 export const PeoplePage = lazy(() => import('@/components/pages/PeoplePage'))
 export const PersonPage = lazy(() => import('@/components/pages/PersonPage'))
 export const NotificationsPage = lazy(() => import('@/components/pages/NotificationsPage'))
+export const SearchPage = lazy(() => import('@/components/pages/SearchPage'))
 export const ProfilePage = lazy(() => import('@/components/pages/ProfilePage'))

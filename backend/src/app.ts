@@ -5,6 +5,7 @@ import { pinoHttp } from 'pino-http'
 import { env } from './config/env.js'
 import { authRouter } from './features/auth/index.js'
 import { feedRouter, postsRouter } from './features/posts/index.js'
+import { searchRouter } from './features/search/index.js'
 import { usersRouter } from './features/users/index.js'
 import { logger } from './lib/logger.js'
 import { prisma } from './lib/prisma.js'
@@ -50,6 +51,7 @@ export function createApp() {
   app.use('/api/v1/users', usersRouter)
   app.use('/api/v1/feed', feedRouter)
   app.use('/api/v1/posts', postsRouter)
+  app.use('/api/v1/search', searchRouter)
 
   app.use(notFound)
   app.use(errorHandler)

@@ -26,6 +26,13 @@ async function present(rows: Row[], viewerId: string) {
   }))
 }
 
+/** The posts with these ids, in the order given. Deleted ones are left out. */
+export async function presentByIds(ids: string[], viewerId: string) {
+  if (ids.length === 0) return []
+  const rows = new Map((await repository.findByIds(ids)).map((row) => [row.id, row]))
+  return present(ids.flatMap((id) => rows.get(id) ?? []), viewerId)
+}
+
 export async function feed(viewerId: string, limit: number, cursor?: string, authorId?: string) {
   // One extra row tells whether another page exists.
   const rows = await repository.findPage(limit + 1, cursor, authorId)

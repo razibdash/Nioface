@@ -2,6 +2,7 @@ import { createApi, type BaseQueryFn } from '@reduxjs/toolkit/query/react'
 import { ApiError, apiGet, apiSend } from '@/services/apiClient'
 import type { Member } from '@/types/member'
 import type { Comment, FeedPage, Post } from '@/types/post'
+import type { SearchPage, SearchType } from '@/types/search'
 
 type Request = {
   url: string
@@ -42,6 +43,17 @@ export const api = createApi({
         return { url: `/v1/feed?${params}` }
       },
     }),
+    getSearch: build.infiniteQuery<SearchPage, { q: string; type: SearchType }, number>({
+      infiniteQueryOptions: {
+        initialPageParam: 0,
+        getNextPageParam: (lastPage) => lastPage.nextOffset ?? undefined,
+      },
+      query: ({ queryArg, pageParam }) => ({
+        url: `/v1/search?${new URLSearchParams({ ...queryArg, offset: String(pageParam) })}`,
+      }),
+      // The same words typed again within a minute are answered from the browser.
+      keepUnusedDataFor: 60,
+    }),
     getMember: build.query<Member, string>({
       query: (id) => ({ url: `/v1/users/${encodeURIComponent(id)}` }),
       providesTags: ['Member'],
@@ -73,13 +85,7 @@ export const api = createApi({
       invalidatesTags: ['Member'],
       async onQueryStarted(id, { dispatch, getState, queryFulfilled }) {
         if (!(await queryFulfilled.then(() => true, () => false))) return
-        for (const arg of cachedFeeds(getState)) {
-          dispatch(
-            api.util.updateQueryData('getFeed', arg, (draft) => {
-              for (const page of draft.pages) page.items = page.items.filter((post) => post.id !== id)
-            }),
-          )
-        }
+        eachList(dispatch, getState, (posts) => posts.filter((post) => post.id !== id))
       },
     }),
     setLike: build.mutation<void, { id: string; liked: boolean }>({
@@ -112,25 +118,40 @@ export const api = createApi({
   }),
 })
 
-// The same post can be in the home feed and on a profile, so changes go to every cached list.
-// The `any`s are the store's own dispatch and state, which cannot be named here without a cycle.
 function cachedFeeds(getState: () => any): FeedArg[] {
   return api.util.selectCachedArgsForQuery(getState(), 'getFeed')
 }
 
-function changePosts(dispatch: any, getState: () => any, change: (post: Post) => void) {
-  return cachedFeeds(getState).map(
-    (arg) =>
-      dispatch(
-        api.util.updateQueryData('getFeed', arg, (draft) => {
-          for (const page of draft.pages) page.items.forEach(change)
-        }),
-      ) as { undo: () => void },
+// The same post can be in the home feed, on a profile and in search results, so changes go to every cached list.
+// The `any`s are the store's own dispatch and state, which cannot be named here without a cycle.
+function eachList(dispatch: any, getState: () => any, change: (posts: Post[]) => Post[]) {
+  const feeds = cachedFeeds(getState).map((arg) =>
+    dispatch(
+      api.util.updateQueryData('getFeed', arg, (draft) => {
+        for (const page of draft.pages) page.items = change(page.items)
+      }),
+    ),
   )
+  const searches = api.util.selectCachedArgsForQuery(getState(), 'getSearch').map((arg) =>
+    dispatch(
+      api.util.updateQueryData('getSearch', arg, (draft) => {
+        for (const page of draft.pages) page.posts = change(page.posts)
+      }),
+    ),
+  )
+  return [...feeds, ...searches] as { undo: () => void }[]
+}
+
+function changePosts(dispatch: any, getState: () => any, change: (post: Post) => void) {
+  return eachList(dispatch, getState, (posts) => {
+    posts.forEach(change)
+    return posts
+  })
 }
 
 export const {
   useGetFeedInfiniteQuery,
+  useGetSearchInfiniteQuery,
   useGetMemberQuery,
   useLazyGetCountsQuery,
   useCreatePostMutation,

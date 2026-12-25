@@ -25,7 +25,7 @@ describe('Navbar', () => {
 
     await act(() => i18n.changeLanguage('en'))
 
-    for (const name of ['Home', 'Challenges', 'New post', 'Chat', 'Me', 'Friends', 'Notifications']) {
+    for (const name of ['Home', 'Challenges', 'New post', 'Chat', 'Me', 'Search', 'Friends', 'Notifications']) {
       expect(screen.getByRole('link', { name })).toBeInTheDocument()
     }
   })

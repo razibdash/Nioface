@@ -3,7 +3,6 @@ import { Link, NavLink } from 'react-router'
 import Badge from '@/components/atoms/Badge'
 import Icon, { type IconName } from '@/components/atoms/Icon'
 import Logo from '@/components/atoms/Logo'
-import SearchBar from '@/components/molecules/SearchBar'
 import type { NavbarProps } from './Navbar.Types'
 
 type NavItem = { to: string; key: 'home' | 'challenges' | 'post' | 'chat' | 'me' | 'friends' | 'notifications'; icon: IconName }
@@ -21,7 +20,7 @@ const shortcuts: NavItem[] = [
   { to: '/notifications', key: 'notifications', icon: 'bell' },
 ]
 
-export default function Navbar({ actions, unseen = 0 }: NavbarProps) {
+export default function Navbar({ actions, search, unseen = 0 }: NavbarProps) {
   const { t } = useTranslation()
 
   return (
@@ -30,16 +29,24 @@ export default function Navbar({ actions, unseen = 0 }: NavbarProps) {
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-element px-card py-element">
           {/* The side rail already shows the mark on wider screens. */}
           <Link to="/" className="md:hidden">
-            <Logo withName />
+            {/* On phones only the mark shows, so the icons fit in one row. */}
+            <Logo withName compact />
           </Link>
           <span className="hidden font-heading text-2xl font-extrabold md:block">Nioface</span>
 
-          <div className="hidden w-64 lg:block">
-            <SearchBar placeholder={t('search')} />
-          </div>
+          <div className="hidden w-64 lg:block">{search}</div>
 
           <div className="flex items-center gap-element">
             {actions}
+            {/* Narrower screens have no room for the box, so this opens the search page. */}
+            <NavLink
+              to="/search"
+              aria-label={t('nav.search')}
+              title={t('nav.search')}
+              className="rounded-full p-element text-text-muted hover:bg-muted aria-[current=page]:text-primary lg:hidden"
+            >
+              <Icon name="search" />
+            </NavLink>
             {shortcuts.map((item) => (
               <NavLink
                 key={item.to}

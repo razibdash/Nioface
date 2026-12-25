@@ -1,7 +1,7 @@
 import { logoPaths } from '@/utils/logoPaths'
 import type { LogoProps } from './Logo.Types'
 
-export default function Logo({ withName = false }: LogoProps) {
+export default function Logo({ withName = false, compact = false }: LogoProps) {
   return (
     <span className="inline-flex items-center gap-element">
       <svg
@@ -16,7 +16,7 @@ export default function Logo({ withName = false }: LogoProps) {
           <path className="stroke-on-gold" d={logoPaths.stem} strokeWidth="7" strokeLinecap="round" />
         </g>
       </svg>
-      {withName && <span className="font-heading text-2xl font-extrabold text-text">Nioface</span>}
+      {withName && <span className={`font-heading text-2xl font-extrabold text-text ${compact ? 'max-sm:sr-only' : ''}`}>Nioface</span>}
     </span>
   )
 }

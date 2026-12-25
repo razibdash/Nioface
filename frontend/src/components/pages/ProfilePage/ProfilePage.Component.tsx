@@ -13,6 +13,7 @@ import { api, useGetMemberQuery } from '@/store/api'
 import { useGetCoinSummaryQuery } from '@/store/coinsApi'
 import { useGetFollowStatsQuery, useSetFollowMutation } from '@/store/peopleApi'
 import { signedOut } from '@/store/slices/authSlice'
+import { forgetSearches } from '@/utils/recentSearches'
 import { formatCount, formatNumber } from '@/utils/formatNumber'
 import { levelOf } from '@/utils/levels'
 
@@ -40,6 +41,7 @@ export default function ProfilePage() {
   const signOut = (request: () => Promise<void>) =>
     run(async () => {
       await request()
+      forgetSearches()
       dispatch(signedOut())
       // The next person at this computer must not see cached pages.
       dispatch(api.util.resetApiState())

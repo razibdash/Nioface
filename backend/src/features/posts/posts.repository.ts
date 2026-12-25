@@ -20,6 +20,10 @@ export function findPage(limit: number, cursor?: string, authorId?: string) {
   })
 }
 
+export function findByIds(ids: string[]) {
+  return prisma.post.findMany({ where: { id: { in: ids }, deletedAt: null }, select: postFields })
+}
+
 export function findCounts(ids: string[]) {
   return prisma.post.findMany({
     where: { id: { in: ids }, deletedAt: null },

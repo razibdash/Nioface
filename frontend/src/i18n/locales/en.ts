@@ -3,6 +3,7 @@ import type bn from './bn'
 // The type makes a missing or extra key a build error.
 const en: typeof bn = {
   nav: {
+    search: 'Search',
     main: 'Main',
     home: 'Home',
     challenges: 'Challenges',
@@ -137,6 +138,16 @@ const en: typeof bn = {
       share: 'shared your post',
       follow: 'started following you',
     },
+  },
+  searching: {
+    tabs: { all: 'All', people: 'People', posts: 'Posts', challenges: 'Challenges' },
+    hint: 'Type at least 2 letters, in Bangla or English letters.',
+    recent: 'Recent searches',
+    clear: 'Clear',
+    nothing: 'Nothing found for “{{query}}”',
+    tryOther: 'Try another spelling or fewer words.',
+    failed: 'Could not search.',
+    allResults: 'All results for “{{query}}”',
   },
   auth: {
     welcomeBack: 'Welcome back',

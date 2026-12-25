@@ -5,6 +5,7 @@ import PageLoader from '@/components/atoms/PageLoader'
 import Navbar from '@/components/organisms/Navbar'
 import PreferenceToggles from '@/components/organisms/PreferenceToggles'
 import MainLayout from '@/components/templates/MainLayout'
+import { useGetNotificationsQuery } from '@/store/notificationsApi'
 
 export default function AppLayout() {
   const { t } = useTranslation()
@@ -22,7 +23,9 @@ export default function AppLayout() {
   const people = useMatch('/friends')
   const person = useMatch('/people/:id')
 
-  const navbar = <Navbar actions={<PreferenceToggles />} />
+  const { data: inbox } = useGetNotificationsQuery()
+
+  const navbar = <Navbar actions={<PreferenceToggles />} unseen={inbox?.unseen} />
 
   return (
     <MainLayout navbar={navbar} wide={Boolean(ownProfile || otherProfile || challenges || challenge || coins || home || people || person)}>

@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink } from 'react-router'
+import Badge from '@/components/atoms/Badge'
 import Icon, { type IconName } from '@/components/atoms/Icon'
 import Logo from '@/components/atoms/Logo'
 import SearchBar from '@/components/molecules/SearchBar'
@@ -20,7 +21,7 @@ const shortcuts: NavItem[] = [
   { to: '/notifications', key: 'notifications', icon: 'bell' },
 ]
 
-export default function Navbar({ actions }: NavbarProps) {
+export default function Navbar({ actions, unseen = 0 }: NavbarProps) {
   const { t } = useTranslation()
 
   return (
@@ -45,9 +46,14 @@ export default function Navbar({ actions }: NavbarProps) {
                 to={item.to}
                 aria-label={t(`nav.${item.key}`)}
                 title={t(`nav.${item.key}`)}
-                className="rounded-full p-element text-text-muted hover:bg-muted aria-[current=page]:text-primary"
+                className="relative rounded-full p-element text-text-muted hover:bg-muted aria-[current=page]:text-primary"
               >
                 <Icon name={item.icon} />
+                {item.key === 'notifications' && (
+                  <span className="absolute top-0 right-0">
+                    <Badge count={unseen} />
+                  </span>
+                )}
               </NavLink>
             ))}
           </div>

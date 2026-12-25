@@ -122,6 +122,22 @@ const en: typeof bn = {
     following: 'Following',
     none: 'No one here yet',
   },
+  notifications: {
+    two: '{{first}} and {{second}}',
+    many: '{{first}}, {{second}} and {{number}} others',
+    markAll: 'Mark all as read',
+    none: 'No new notifications',
+    today: 'Today',
+    earlier: 'This week',
+    unread: 'Unread',
+    weekOnly: 'Only the last 7 days of notifications are shown.',
+    kind: {
+      like: 'liked your post',
+      comment: 'commented on your post',
+      share: 'shared your post',
+      follow: 'started following you',
+    },
+  },
   auth: {
     welcomeBack: 'Welcome back',
     welcomeHint: 'Your campus is waiting.',

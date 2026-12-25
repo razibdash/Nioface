@@ -13,6 +13,7 @@ import { useGetCoinSummaryQuery } from '@/store/coinsApi'
 import { useGetMembershipQuery } from '@/store/premiumApi'
 import { useGetFollowStatsQuery, useSetFollowMutation } from '@/store/peopleApi'
 import { useGetProfileDetailsQuery } from '@/store/settingsApi'
+import { isStaff } from '@/utils/isStaff'
 import { formatCount, formatNumber } from '@/utils/formatNumber'
 import { levelOf } from '@/utils/levels'
 
@@ -25,6 +26,7 @@ export default function ProfilePage() {
   const { data: follow } = useGetFollowStatsQuery(id)
   const [setFollow] = useSetFollowMutation()
   const isMe = id === myId
+  const staff = useAppSelector((state) => isStaff(state.auth.account))
   const { data: wallet } = useGetCoinSummaryQuery(undefined, { skip: !isMe })
   // Edits are demo data, so only your own pass shows them.
   const { data: edited } = useGetProfileDetailsQuery(undefined, { skip: !isMe })
@@ -55,6 +57,11 @@ export default function ProfilePage() {
       {!business && (
         <Button variant="muted" fullWidth onClick={() => navigate('/premium')}>
           {t('premium.title')}
+        </Button>
+      )}
+      {staff && (
+        <Button variant="muted" fullWidth onClick={() => navigate('/admin')}>
+          {t('admin.title')}
         </Button>
       )}
       <Button variant="muted" fullWidth onClick={() => navigate('/saved')}>

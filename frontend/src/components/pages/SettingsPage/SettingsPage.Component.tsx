@@ -10,6 +10,7 @@ import DeleteAccount from '@/components/organisms/DeleteAccount'
 import PasswordForm from '@/components/organisms/PasswordForm'
 import { useSubmit } from '@/hooks/useSubmit'
 import { useTheme } from '@/hooks/useTheme'
+import { resetAdmin } from '@/mocks/admin'
 import { resetBusiness } from '@/mocks/business'
 import { resetChats } from '@/mocks/chat'
 import { resetMembership } from '@/mocks/premium'
@@ -52,6 +53,7 @@ export default function SettingsPage() {
       forgetSearches()
       resetSettings()
       resetPostExtras()
+      resetAdmin()
       resetBusiness()
       resetChats()
       resetStories()

@@ -5,6 +5,7 @@ import i18n from '@/i18n'
 import AppLayout from './AppLayout'
 import { GuestOnly, RequireAuth } from './guards'
 import {
+  AdminPage,
   PremiumPage,
   NewStoryPage,
   StoryPage,
@@ -72,6 +73,7 @@ export const router = createBrowserRouter([
               { path: '/stories/new', element: <NewStoryPage /> },
               { path: '/posts/:id', element: <PostPage /> },
               { path: '/saved', element: <SavedPage /> },
+              { path: '/admin', element: <AdminPage /> },
               { path: '/premium', element: <PremiumPage /> },
               { path: '/business', element: <BusinessPage /> },
               { path: '/friends', element: <PeoplePage /> },

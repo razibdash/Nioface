@@ -1,3 +1,4 @@
+import { fileReport } from '@/mocks/admin'
 import { addDetails, addReport, postExtras, setSaved, type PostExtras, type ReportReason } from '@/mocks/postExtras'
 import type { Feeling } from '@/types/post'
 import { api } from './api'
@@ -23,9 +24,10 @@ export const postExtrasApi = api.enhanceEndpoints({ addTagTypes: ['PostExtras'] 
       },
       invalidatesTags: ['PostExtras'],
     }),
-    reportPost: build.mutation<null, { id: string; reason: ReportReason }>({
-      queryFn({ id }) {
+    reportPost: build.mutation<null, { id: string; reason: ReportReason; author: string; text: string }>({
+      queryFn({ id, reason, author, text }) {
         addReport(id)
+        fileReport(id, reason, author, text)
         return { data: null }
       },
       invalidatesTags: ['PostExtras'],

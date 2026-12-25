@@ -57,7 +57,7 @@ export default function FeedPost({ post, startOpen = false }: FeedPostProps) {
             {shared === 'failed' && notice(`${t('post.copyByHand')} ${window.location.origin}/posts/${post.id}`)}
             {reported && notice(t('report.thanks'))}
             {reporting && !reported && (
-              <ReportForm onSend={(reason) => report({ id: post.id, reason })} onCancel={() => setReporting(false)} />
+              <ReportForm onSend={(reason) => report({ id: post.id, reason, author: post.author.name, text: post.text })} onCancel={() => setReporting(false)} />
             )}
           </>
         }

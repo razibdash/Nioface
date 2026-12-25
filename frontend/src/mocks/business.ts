@@ -53,6 +53,10 @@ export function requestSponsorship(request: NewSponsorship) {
   data.sponsorships = [{ ...request, id: crypto.randomUUID(), status: 'review' }, ...data.sponsorships]
 }
 
+export function setSponsorshipStatus(id: string, status: Sponsorship['status']) {
+  data.sponsorships = data.sponsorships.map((one) => (one.id === id ? { ...one, status } : one))
+}
+
 const VIEWS = [180, 240, 205, 310, 420, 380, 295]
 
 export function businessReport(): BusinessReport {

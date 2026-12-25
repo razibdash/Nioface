@@ -19,7 +19,7 @@ export type RedeemResult = { status: 'ok'; offer: string; name: string } | { sta
 export const PACKAGES = ['starter', 'campus', 'multi'] as const
 export type Package = (typeof PACKAGES)[number]
 
-export type Sponsorship = { id: string; title: string; prize: string; package: Package; status: 'review' | 'live' | 'ended' }
+export type Sponsorship = { id: string; title: string; prize: string; package: Package; status: 'review' | 'live' | 'ended' | 'rejected' }
 export type NewSponsorship = Pick<Sponsorship, 'title' | 'prize' | 'package'>
 
 export type BusinessReport = {

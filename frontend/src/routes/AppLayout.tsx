@@ -22,6 +22,7 @@ export default function AppLayout() {
 
   const home = useMatch('/')
   const writing = useMatch('/new')
+  const newStory = useMatch('/stories/new')
 
   const people = useMatch('/friends')
   const person = useMatch('/people/:id')
@@ -39,7 +40,7 @@ export default function AppLayout() {
   const navbar = <Navbar actions={<PreferenceToggles />} search={searching ? null : <SearchBox />} unseen={inbox?.unseen} unread={unread} />
 
   return (
-    <MainLayout navbar={navbar} wide={Boolean(ownProfile || otherProfile || challenges || challenge || coins || home || people || person || writing || chat || chatList)}>
+    <MainLayout navbar={navbar} wide={Boolean(ownProfile || otherProfile || challenges || challenge || coins || home || people || person || writing || chat || chatList || newStory)}>
       {/* Going back returns to the same place in the feed. */}
       <ScrollRestoration />
       {/* The key shows the loader on each new page. Without it React keeps the old page while the next downloads. */}

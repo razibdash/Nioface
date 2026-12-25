@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 import FilterTabs from '@/components/molecules/FilterTabs'
 import PostList from '@/components/organisms/PostList'
+import StoryStrip from '@/components/organisms/StoryStrip'
 import SuggestionCard from '@/components/organisms/SuggestionCard'
 import { useAppSelector } from '@/store'
 
@@ -17,6 +18,7 @@ export default function FeedPage() {
       <div className="flex min-w-0 flex-col gap-card">
         {/* The page needs a heading for screen readers, but none is shown. */}
         <h1 className="sr-only">{t('post.latest')}</h1>
+        <StoryStrip />
         {verified && (
           <FilterTabs
             label={t('post.whichFeed')}

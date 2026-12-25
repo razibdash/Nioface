@@ -12,6 +12,7 @@ import { useSubmit } from '@/hooks/useSubmit'
 import { useTheme } from '@/hooks/useTheme'
 import { resetBusiness } from '@/mocks/business'
 import { resetChats } from '@/mocks/chat'
+import { resetStories } from '@/mocks/stories'
 import { resetPostExtras } from '@/mocks/postExtras'
 import { resetSettings } from '@/mocks/settings'
 import { logout, logoutAll } from '@/services/authService'
@@ -52,6 +53,7 @@ export default function SettingsPage() {
       resetPostExtras()
       resetBusiness()
       resetChats()
+      resetStories()
       dispatch(signedOut())
       // The next person at this computer must not see cached pages.
       dispatch(api.util.resetApiState())

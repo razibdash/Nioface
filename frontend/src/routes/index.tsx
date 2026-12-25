@@ -1,7 +1,12 @@
+import { Suspense } from 'react'
 import { createBrowserRouter } from 'react-router'
+import PageLoader from '@/components/atoms/PageLoader'
+import i18n from '@/i18n'
 import AppLayout from './AppLayout'
 import { GuestOnly, RequireAuth } from './guards'
 import {
+  NewStoryPage,
+  StoryPage,
   ChatPage,
   BusinessPage,
   ChallengeJoinPage,
@@ -43,6 +48,15 @@ export const router = createBrowserRouter([
         element: <RequireAuth />,
         children: [
           {
+            // Full screen, so it is outside the layout with the menu.
+            path: '/stories/:id',
+            element: (
+              <Suspense fallback={<PageLoader label={i18n.t('loading')} />}>
+                <StoryPage />
+              </Suspense>
+            ),
+          },
+          {
             element: <AppLayout />,
             children: [
               { path: '/', element: <FeedPage /> },
@@ -54,6 +68,7 @@ export const router = createBrowserRouter([
               { path: '/coins', element: <CoinsPage /> },
               { path: '/coins/gift', element: <GiftCoinsPage /> },
               { path: '/new', element: <NewPostPage /> },
+              { path: '/stories/new', element: <NewStoryPage /> },
               { path: '/posts/:id', element: <PostPage /> },
               { path: '/saved', element: <SavedPage /> },
               { path: '/business', element: <BusinessPage /> },

@@ -1,17 +1,14 @@
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useLocation, useNavigate } from 'react-router'
 import Button from '@/components/atoms/Button'
+import ComposeBar from '@/components/molecules/ComposeBar'
 import EmptyState from '@/components/molecules/EmptyState'
 import LoadMore from '@/components/molecules/LoadMore'
 import PostSkeleton from '@/components/molecules/PostSkeleton'
 import FeedPost from '@/components/organisms/FeedPost'
-import PostComposer from '@/components/organisms/PostComposer'
 import { useAppSelector } from '@/store'
-import {
-  useCreatePostMutation,
-  useGetFeedInfiniteQuery,
-  useLazyGetCountsQuery,
-} from '@/store/api'
+import { useGetFeedInfiniteQuery, useLazyGetCountsQuery } from '@/store/api'
 import type { PostListProps } from './PostList.Types'
 
 // How often the numbers on screen are refreshed, and for how many of the latest posts.
@@ -19,11 +16,13 @@ const REFRESH_MS = 10_000
 const REFRESH_LIMIT = 30
 
 /** Posts that keep coming as the reader scrolls. */
-export default function PostList({ author, composer = false, between }: PostListProps) {
+export default function PostList({ author, campus, composer = false, between }: PostListProps) {
   const { t } = useTranslation()
   const myName = useAppSelector((state) => state.auth.account?.name ?? '')
-  const { data, isError, isFetching, isLoading, hasNextPage, fetchNextPage, refetch } = useGetFeedInfiniteQuery({ author })
-  const [createPost, created] = useCreatePostMutation()
+  const { data, isError, isFetching, isLoading, hasNextPage, fetchNextPage, refetch } = useGetFeedInfiniteQuery({ author, campus })
+  const navigate = useNavigate()
+  const { pathname, search } = useLocation()
+  const from = pathname + search
   const posts = data?.pages.flatMap((page) => page.items) ?? []
 
   const onScreen = posts.slice(-REFRESH_LIMIT).map((post) => post.id).join(',')
@@ -38,14 +37,14 @@ export default function PostList({ author, composer = false, between }: PostList
   return (
     <div className="flex flex-col gap-card">
       {composer && (
-        <>
-          <PostComposer name={myName} onPost={(text) => createPost({ text, onceKey: crypto.randomUUID() }).unwrap()} />
-          {created.isError && (
-            <p role="alert" className="text-danger">
-              {t('errors.unknown')}
-            </p>
-          )}
-        </>
+        <ComposeBar
+          name={myName}
+          prompt={t('post.prompt', { name: myName })}
+          photoLabel={t('post.addPhoto')}
+          to="/new"
+          from={from}
+          onPhotos={(photos) => navigate('/new', { state: { from, photos } })}
+        />
       )}
 
       {posts.slice(0, 3).map((post) => (

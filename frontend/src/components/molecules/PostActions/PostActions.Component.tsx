@@ -27,7 +27,7 @@ export default function PostActions(props: PostActionsProps) {
           <IconButton label={labels.share} onClick={props.onShare}>
             <Icon name="share" />
           </IconButton>
-          <Count value={props.shares ?? 0} language={language} />
+          {props.shares !== undefined && <Count value={props.shares} language={language} />}
         </span>
       )}
       {props.onSave && (

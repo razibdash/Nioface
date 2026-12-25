@@ -43,6 +43,9 @@ export default function ProfilePage() {
           {t('coins.history')}
         </Button>
       )}
+      <Button variant="muted" fullWidth onClick={() => navigate('/saved')}>
+        {t('post.saved')}
+      </Button>
       <div className="flex gap-element">
         <Button variant="secondary" fullWidth onClick={() => navigate('/profile/edit')}>
           {t('profile.edit')}

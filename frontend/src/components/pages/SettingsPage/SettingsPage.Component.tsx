@@ -10,6 +10,7 @@ import DeleteAccount from '@/components/organisms/DeleteAccount'
 import PasswordForm from '@/components/organisms/PasswordForm'
 import { useSubmit } from '@/hooks/useSubmit'
 import { useTheme } from '@/hooks/useTheme'
+import { resetPostExtras } from '@/mocks/postExtras'
 import { resetSettings } from '@/mocks/settings'
 import { logout, logoutAll } from '@/services/authService'
 import { useAppDispatch, useAppSelector } from '@/store'
@@ -46,6 +47,7 @@ export default function SettingsPage() {
       await request()
       forgetSearches()
       resetSettings()
+      resetPostExtras()
       dispatch(signedOut())
       // The next person at this computer must not see cached pages.
       dispatch(api.util.resetApiState())

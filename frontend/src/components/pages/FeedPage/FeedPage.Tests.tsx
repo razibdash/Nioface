@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { Provider } from 'react-redux'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -62,20 +62,30 @@ describe('FeedPage', () => {
     expect(fetch.mock.calls.some(([, init]) => init?.method === 'PUT')).toBe(true)
   })
 
-  it('puts a new post at the top', async () => {
-    fakeApi([
+  it('leads to the writing page, and offers to delete only my own post', async () => {
+    fakeApi([counts, [/feed/, () => ({ body: { items: [makePost('a', { mine: true })], nextCursor: null } })]])
+    renderFeed()
+    await screen.findByText('Post a')
+
+    expect(screen.getByRole('link', { name: "What's on your mind, Nadia?" })).toHaveAttribute('href', '/new')
+    fireEvent.click(screen.getByRole('button', { name: 'Post options' }))
+    expect(screen.getByRole('button', { name: 'Delete post' })).toBeInTheDocument()
+  })
+
+  it('has a campus tab for verified students', async () => {
+    const fetch = fakeApi([
       counts,
-      [/POST .*posts$/, () => ({ status: 201, body: makePost('new', { text: 'Salam', mine: true }) })],
+      [/campus=true/, () => ({ body: { items: [makePost('uni')], nextCursor: null } })],
       [/feed/, () => ({ body: { items: [makePost('a')], nextCursor: null } })],
     ])
     renderFeed()
     await screen.findByText('Post a')
 
-    fireEvent.change(screen.getByRole('textbox', { name: 'New post' }), { target: { value: 'Salam' } })
-    fireEvent.click(screen.getByRole('button', { name: 'Post' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Campus' }))
 
-    await waitFor(() => expect(screen.getAllByRole('article')[0]).toHaveTextContent('Salam'))
-    expect(screen.getByRole('button', { name: 'Delete post' })).toBeInTheDocument()
+    expect(await screen.findByText('Post uni')).toBeInTheDocument()
+    expect(screen.queryByText('Post a')).not.toBeInTheDocument()
+    expect(fetch.mock.calls.some(([url]) => url.includes('campus=true'))).toBe(true)
   })
 
   it('offers another try when loading fails', async () => {

@@ -5,8 +5,13 @@ import * as schema from './posts.schema.js'
 import * as service from './posts.service.js'
 
 export async function feed(req: Request, res: Response) {
-  const { limit, cursor, author } = schema.feedSchema.parse(req.query)
-  res.json(await service.feed(res.locals.userId, limit, cursor, author))
+  const { limit, cursor, author, campus } = schema.feedSchema.parse(req.query)
+  res.json(await service.feed(res.locals.userId, limit, cursor, author, campus === 'true'))
+}
+
+export async function one(req: Request, res: Response) {
+  const { id } = schema.postIdSchema.parse(req.params)
+  res.json(await service.getOne(id, res.locals.userId))
 }
 
 export async function create(req: Request, res: Response) {

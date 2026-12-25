@@ -8,6 +8,8 @@ export const feedSchema = z.object({
   cursor: z.uuid().optional(),
   /** Only this person's posts, for a profile. */
   author: z.uuid().optional(),
+  /** Only posts by campus verified students. */
+  campus: z.literal('true').optional(),
 })
 
 export const createPostSchema = z.object({ text: z.string().trim().min(1).max(2000) })

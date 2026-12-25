@@ -11,9 +11,14 @@ const postFields = {
 } as const
 
 // The cursor uses the primary key, so page 1000 costs the same as page 1.
-export function findPage(limit: number, cursor?: string, authorId?: string) {
+export function findPage(limit: number, cursor?: string, authorId?: string, campus?: boolean) {
   return prisma.post.findMany({
-    where: { deletedAt: null, authorId, id: cursor ? { lt: cursor } : undefined },
+    where: {
+      deletedAt: null,
+      authorId,
+      id: cursor ? { lt: cursor } : undefined,
+      author: campus ? { campusVerifiedAt: { not: null } } : undefined,
+    },
     orderBy: { id: 'desc' },
     take: limit,
     select: postFields,

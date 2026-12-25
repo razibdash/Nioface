@@ -13,9 +13,9 @@ import { useAppSelector } from '@/store'
 import { useGetProfileDetailsQuery, useSaveProfileDetailsMutation } from '@/store/settingsApi'
 import type { ProfileDetails } from '@/types/settings'
 import { formatNumber } from '@/utils/formatNumber'
+import { isPhoto, readPhotos } from '@/utils/readPhotos'
 
 const BIO_MAX = 150
-const PHOTO_MAX = 5 * 1024 * 1024
 
 export default function EditProfilePage() {
   const { t } = useTranslation()
@@ -52,17 +52,13 @@ function EditForm({ saved, accountName, accountType, verified }: EditFormProps) 
     setDone(false)
   }
 
-  function choosePhoto([file]: File[]) {
+  async function choosePhoto([file]: File[]) {
     if (!file) return
-    const ok = file.type.startsWith('image/') && file.size <= PHOTO_MAX
-    setPhotoError(!ok)
-    if (!ok) return
-    const reader = new FileReader()
-    reader.onload = () => {
-      setForm((current) => ({ ...current, photo: String(reader.result) }))
-      setDone(false)
-    }
-    reader.readAsDataURL(file)
+    setPhotoError(!isPhoto(file))
+    if (!isPhoto(file)) return
+    const [photo] = await readPhotos([file])
+    setForm((current) => ({ ...current, photo }))
+    setDone(false)
   }
 
   async function submit(event: FormEvent) {

@@ -1,5 +1,10 @@
+import type { PostDraft } from '@/types/post'
+
 export type PostComposerProps = {
   name: string
   avatarUrl?: string
-  onPost: (text: string) => void | Promise<unknown>
+  draft: PostDraft
+  onChange: (draft: PostDraft) => void
+  onSubmit: () => void
+  sending: boolean
 }

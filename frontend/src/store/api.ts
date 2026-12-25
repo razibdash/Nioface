@@ -19,8 +19,8 @@ const baseQuery: BaseQueryFn<Request, unknown, { status: number; code?: string }
   }
 }
 
-/** Which posts to list: everyone's, or one person's. */
-export type FeedArg = { author?: string }
+/** Which posts to list: everyone's, verified students', or one person's. */
+export type FeedArg = { author?: string; campus?: boolean }
 export type Counts = Record<string, { likes: number; comments: number }>
 
 const PAGE_SIZE = 10
@@ -40,8 +40,13 @@ export const api = createApi({
         const params = new URLSearchParams({ limit: String(PAGE_SIZE) })
         if (pageParam) params.set('cursor', pageParam)
         if (queryArg.author) params.set('author', queryArg.author)
+        if (queryArg.campus) params.set('campus', 'true')
         return { url: `/v1/feed?${params}` }
       },
+    }),
+    /** Null once the post has been deleted here. */
+    getPost: build.query<Post | null, string>({
+      query: (id) => ({ url: `/v1/posts/${encodeURIComponent(id)}` }),
     }),
     getSearch: build.infiniteQuery<SearchPage, { q: string; type: SearchType }, number>({
       infiniteQueryOptions: {
@@ -76,6 +81,7 @@ export const api = createApi({
         if (!post) return
         for (const arg of cachedFeeds(getState)) {
           if (arg.author && arg.author !== post.author.id) continue
+          if (arg.campus && !post.author.verified) continue
           dispatch(api.util.updateQueryData('getFeed', arg, (draft) => void draft.pages[0]?.items.unshift(post)))
         }
       },
@@ -122,7 +128,7 @@ function cachedFeeds(getState: () => any): FeedArg[] {
   return api.util.selectCachedArgsForQuery(getState(), 'getFeed')
 }
 
-// The same post can be in the home feed, on a profile and in search results, so changes go to every cached list.
+// The same post can be in a feed, in search results and on its own page, so changes go to every cached copy.
 // The `any`s are the store's own dispatch and state, which cannot be named here without a cycle.
 function eachList(dispatch: any, getState: () => any, change: (posts: Post[]) => Post[]) {
   const feeds = cachedFeeds(getState).map((arg) =>
@@ -139,7 +145,10 @@ function eachList(dispatch: any, getState: () => any, change: (posts: Post[]) =>
       }),
     ),
   )
-  return [...feeds, ...searches] as { undo: () => void }[]
+  const singles = api.util.selectCachedArgsForQuery(getState(), 'getPost').map((arg) =>
+    dispatch(api.util.updateQueryData('getPost', arg, (draft) => (draft ? (change([draft])[0] ?? null) : draft))),
+  )
+  return [...feeds, ...searches, ...singles] as { undo: () => void }[]
 }
 
 function changePosts(dispatch: any, getState: () => any, change: (post: Post) => void) {
@@ -152,6 +161,7 @@ function changePosts(dispatch: any, getState: () => any, change: (post: Post) =>
 export const {
   useGetFeedInfiniteQuery,
   useGetSearchInfiniteQuery,
+  useGetPostQuery,
   useGetMemberQuery,
   useLazyGetCountsQuery,
   useCreatePostMutation,

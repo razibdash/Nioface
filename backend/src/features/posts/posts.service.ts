@@ -33,9 +33,15 @@ export async function presentByIds(ids: string[], viewerId: string) {
   return present(ids.flatMap((id) => rows.get(id) ?? []), viewerId)
 }
 
-export async function feed(viewerId: string, limit: number, cursor?: string, authorId?: string) {
+export async function getOne(id: string, viewerId: string) {
+  const [post] = await presentByIds([id], viewerId)
+  if (!post) throw new HttpError(404, 'Post not found', 'not_found')
+  return post
+}
+
+export async function feed(viewerId: string, limit: number, cursor?: string, authorId?: string, campus?: boolean) {
   // One extra row tells whether another page exists.
-  const rows = await repository.findPage(limit + 1, cursor, authorId)
+  const rows = await repository.findPage(limit + 1, cursor, authorId, campus)
   const items = await present(rows.slice(0, limit), viewerId)
   return { items, nextCursor: rows.length > limit ? items[items.length - 1].id : null }
 }

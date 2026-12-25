@@ -30,7 +30,7 @@ frontend/src/
 ├── i18n/          Translation setup and text in each language
 ├── routes/        Route list
 ├── services/      API calls
-├── mocks/         Demo data for screens whose API is not built (challenges, coins, people, notifications, settings)
+├── mocks/         Demo data for screens whose API is not built (challenges, coins, people, notifications, settings, post photos, saves and reports)
 ├── store/         Redux store, slices and the RTK Query API (posts, likes, comments, profiles)
 ├── styles/        Tailwind import and theme
 ├── test/          Test setup
@@ -72,7 +72,7 @@ The production web server must be set up to send the `.br` and `.gz` files.
 
 ## Backend
 
-Express 5, TypeScript, PostgreSQL with Prisma, Redis, PM2. Feature folders are in `backend/src/features/`. `auth`, `users`, `posts`, `likes`, `comments` and `search` ([how it works](search.md)) are built; the others are empty. Like counts are read from Redis and written to the database every 5 seconds ([feed design](feed-design.md)). The feed loads 10 posts at a time as the reader scrolls; the numbers on screen are refreshed from the cache every 10 seconds.
+Express 5, TypeScript, PostgreSQL with Prisma, Redis, PM2. Feature folders are in `backend/src/features/`. `auth`, `users`, `posts`, `likes`, `comments` and `search` ([how it works](search.md)) are built; the others are empty. Like counts are read from Redis and written to the database every 5 seconds ([feed design](feed-design.md)). The feed loads 10 posts at a time as the reader scrolls (`?campus=true` keeps only verified students), and `GET /posts/:id` gives one post for its own page; the numbers on screen are refreshed from the cache every 10 seconds.
 
 Kafka, search and the rest of the scaling plan are in [system design](system-design.md).
 

@@ -1,12 +1,10 @@
 import { Link } from 'react-router'
 import Avatar from '@/components/atoms/Avatar'
-import Icon from '@/components/atoms/Icon'
-import IconButton from '@/components/atoms/IconButton'
 import TimeAgo from '@/components/atoms/TimeAgo'
 import VerifiedMark from '@/components/atoms/VerifiedMark'
 import type { PostHeaderProps } from './PostHeader.Types'
 
-export default function PostHeader({ name, avatarUrl, verified, date, onMore, moreLabel = 'Post options', language, href }: PostHeaderProps) {
+export default function PostHeader({ name, avatarUrl, verified, date, trailing, language, href, dateHref }: PostHeaderProps) {
   return (
     <div className="flex items-center gap-element">
       <Avatar name={name} src={avatarUrl} />
@@ -21,13 +19,15 @@ export default function PostHeader({ name, avatarUrl, verified, date, onMore, mo
           )}
           {verified && <VerifiedMark />}
         </p>
-        <TimeAgo date={date} language={language} />
+        {dateHref ? (
+          <Link to={dateHref} className="block w-fit hover:underline">
+            <TimeAgo date={date} language={language} />
+          </Link>
+        ) : (
+          <TimeAgo date={date} language={language} />
+        )}
       </div>
-      {onMore && (
-        <IconButton label={moreLabel} onClick={onMore}>
-          <Icon name="more" />
-        </IconButton>
-      )}
+      {trailing}
     </div>
   )
 }

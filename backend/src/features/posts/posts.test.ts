@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import * as likes from '../likes/likes.repository.js'
 import { counts, flushCounts, like, unlike } from '../likes/likes.service.js'
 import * as repository from './posts.repository.js'
-import { feed, remove } from './posts.service.js'
+import { feed, getOne, remove } from './posts.service.js'
 
 vi.mock('./posts.repository.js')
 vi.mock('../likes/likes.repository.js')
@@ -33,6 +33,18 @@ describe('feed', () => {
       ['b', 3, true, false],
     ])
     expect(likes.likedBy).toHaveBeenCalledTimes(1)
+  })
+
+  it('asks the database for verified students only on the campus feed', async () => {
+    vi.mocked(repository.findPage).mockResolvedValue([])
+    await feed('me', 2, undefined, undefined, true)
+    expect(repository.findPage).toHaveBeenCalledWith(3, undefined, undefined, true)
+  })
+
+  it('gives one post, and 404 once it is gone', async () => {
+    vi.mocked(repository.findByIds).mockResolvedValueOnce([row('a')]).mockResolvedValueOnce([])
+    expect(await getOne('a', 'me')).toMatchObject({ id: 'a', mine: true })
+    await expect(getOne('a', 'me')).rejects.toMatchObject({ status: 404 })
   })
 
   it('does not delete another person\'s post', async () => {

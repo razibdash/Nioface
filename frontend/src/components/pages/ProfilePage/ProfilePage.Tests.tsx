@@ -45,7 +45,7 @@ describe('ProfilePage', () => {
     expect(await screen.findByText('Post a')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Edit profile' })).toBeEnabled()
     expect(screen.getByRole('button', { name: 'Settings' })).toBeEnabled()
-    expect(screen.getByRole('textbox', { name: 'New post' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: "What's on your mind, Nadia?" })).toBeInTheDocument()
   })
 
   it('shows a business without coins, and no way to post as them', async () => {
@@ -53,7 +53,7 @@ describe('ProfilePage', () => {
 
     expect(await screen.findByRole('heading', { name: 'Cafe' })).toBeInTheDocument()
     expect(screen.queryByRole('progressbar')).not.toBeInTheDocument()
-    expect(screen.queryByRole('textbox', { name: 'New post' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /What's on your mind/ })).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Message' })).toBeEnabled()
     expect(screen.getByText('Followers')).toBeInTheDocument()
     const follow = screen.getByRole('button', { name: 'Follow' })

@@ -9,6 +9,15 @@ const users = Array.from({ length: 100 }, (_, i) => ({
 
 const { count } = await prisma.user.createMany({ data: users, skipDuplicates: true })
 console.log(`Added ${count} users`)
+
+const campuses = [
+  ['ঢাকা বিশ্ববিদ্যালয়', 'du.ac.bd'],
+  ['বুয়েট', 'buet.ac.bd'],
+  ['চট্টগ্রাম বিশ্ববিদ্যালয়', 'cu.ac.bd'],
+  ['রাজশাহী বিশ্ববিদ্যালয়', 'ru.ac.bd'],
+  ['জাহাঙ্গীরনগর বিশ্ববিদ্যালয়', 'ju.ac.bd'],
+]
+await prisma.campus.createMany({ data: campuses.map(([name, emailDomain]) => ({ name, emailDomain })), skipDuplicates: true })
 // Accounts that can sign in, with posts, for local testing. Never on a public server.
 const PASSWORD = '12345678'
 const POSTS_EACH = 50
@@ -53,6 +62,14 @@ if (process.env.NODE_ENV !== 'production') {
       }),
     )
   }
+
+  // Local accounts that open the staff pages.
+  await prisma.user.update({ where: { email: 'demo@gmail.com' }, data: { role: 'SUPER_ADMIN' } })
+  await prisma.user.upsert({
+    where: { email: 'admin@gmail.com' },
+    update: { role: 'ADMIN' },
+    create: { email: 'admin@gmail.com', name: 'Demo Admin', role: 'ADMIN', passwordHash },
+  })
 
   if ((await prisma.post.count({ where: { authorId: { in: members.map((m) => m.id) } } })) === 0) {
     const total = members.length * POSTS_EACH

@@ -20,8 +20,8 @@ const CAMPUS_EMAIL = /@([a-z0-9-]+\.)*[a-z0-9-]+\.(edu|ac)(\.bd)?$/
 type Account = NonNullable<Awaited<ReturnType<typeof findAccount>>>
 
 export function publicAccount(account: Account) {
-  const { id, email, name, accountType, campusVerifiedAt, createdAt } = account
-  return { id, email, name, accountType, campusVerified: Boolean(campusVerifiedAt), createdAt }
+  const { id, email, name, role, accountType, campusVerifiedAt, createdAt } = account
+  return { id, email, name, role, accountType, campusVerified: Boolean(campusVerifiedAt), createdAt }
 }
 
 const newCode = () => String(randomInt(0, 1_000_000)).padStart(6, '0')
@@ -107,6 +107,8 @@ export async function login(email: string, password: string, ip: string) {
   }
 
   await repository.clear(byIp)
+  // Said only to someone who knows the password.
+  if (account.bannedAt) throw new HttpError(403, 'This account is banned', 'banned')
   return publicAccount(account)
 }
 

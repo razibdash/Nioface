@@ -72,9 +72,9 @@ The production web server must be set up to send the `.br` and `.gz` files.
 
 ## Backend
 
-Express 5, TypeScript, PostgreSQL with Prisma, Redis, PM2. Feature folders are in `backend/src/features/`. `auth`, `users`, `posts`, `likes`, `comments` and `search` ([how it works](search.md)) are built; the others are empty. Like counts are read from Redis and written to the database every 5 seconds ([feed design](feed-design.md)). The feed loads 10 posts at a time as the reader scrolls (`?campus=true` keeps only verified students), and `GET /posts/:id` gives one post for its own page; the numbers on screen are refreshed from the cache every 10 seconds.
+Express 5, TypeScript, PostgreSQL with Prisma, Redis, PM2. Feature folders are in `backend/src/features/`. `auth`, `users`, `posts`, `likes`, `comments`, `search` ([how it works](search.md)), `campus`, `admin` and `audit` are built; the others are empty. Staff routes use `requireRole`, which reads the role from the database on every request. The super admin console is at `/super-admin`, with its own sign-in. The first super admin is made with `npm run set-role -- <email> SUPER_ADMIN`. Tables are planned in [database design](database-design.md). Like counts are read from Redis and written to the database every 5 seconds ([feed design](feed-design.md)). The feed loads 10 posts at a time as the reader scrolls (`?campus=true` keeps only verified students), and `GET /posts/:id` gives one post for its own page; the numbers on screen are refreshed from the cache every 10 seconds.
 
-Kafka, search and the rest of the scaling plan are in [system design](system-design.md).
+Background work goes through Kafka: a change writes an event to the `outbox` table in the same transaction, `relay.js` sends it to Kafka, and `worker.js` handles it ([design](api-system-design.md)). Kafka, search and the rest of the scaling plan are in [system design](system-design.md).
 
 ## Suggested build order
 

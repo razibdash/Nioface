@@ -12,9 +12,11 @@
     "lint": "oxlint",
     "test": "vitest run",
     "db:migrate": "prisma migrate dev",
-    "db:seed": "tsx prisma/seed.ts"
+    "db:seed": "tsx prisma/seed.ts",
+    "set-role": "tsx prisma/set-role.ts"
   },
   "dependencies": {
+    "@confluentinc/kafka-javascript": "^1.11.1",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "cors": "^2.8.6",

@@ -104,6 +104,41 @@
   --color-danger: #fb8a8a;
 }
 
+/* The super admin console keeps its own night colours, whatever the site's theme is. */
+.console {
+  color-scheme: dark;
+
+  --color-background: #0e1428;
+  --color-surface: #17213c;
+  --color-muted: #2a3660;
+  --color-text: #e9edf6;
+  --color-text-muted: #a3adc6;
+  --color-primary: #f2b705;
+  --color-on-primary: #14213d;
+  --color-action: #f2b705;
+  --color-on-action: #14213d;
+  --color-danger: #fb8a8a;
+  --color-success: #4ade80;
+
+  /* Chart series, checked for colour-blind separation on the surface colour. */
+  --series-1: #3987e5;
+  --series-2: #199e70;
+  --series-3: #c98500;
+}
+
+/* The bar chart shared with the site takes the series colour here, and keeps long campus names readable. */
+.console [aria-label] > li > span:first-child {
+  width: 9rem;
+}
+
+.console [aria-label] > li > span:last-child {
+  width: 6rem;
+}
+
+.console [aria-label] > li > span[aria-hidden] > span {
+  background: var(--series-1);
+}
+
 @layer base {
   body {
     @apply bg-background text-text font-sans;

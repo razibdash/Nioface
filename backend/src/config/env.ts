@@ -10,6 +10,8 @@ export const env = z
     PORT: z.coerce.number().int().positive().default(4000),
     DATABASE_URL: z.string().min(1),
     REDIS_URL: z.string().min(1),
+    /** Comma separated. Only the relay and the workers connect. */
+    KAFKA_BROKERS: z.string().default('localhost:9094'),
     CORS_ORIGIN: z.string().default('http://localhost:5173'),
     LOG_LEVEL: z.enum(['silent', 'error', 'warn', 'info', 'debug']).default('info'),
     RATE_LIMIT_PER_MINUTE: z.coerce.number().int().positive().default(300),

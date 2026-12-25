@@ -104,4 +104,4 @@ When `SMTP_HOST` is empty, the codes are written to the API log:
 docker compose logs api | grep mail
 ```
 
-`npm run db:seed` in `backend/` also creates an account for testing: `demo@gmail.com` / `12345678`. The password is very weak, so never create this account on a public server (the seed skips it when `NODE_ENV=production`). The k6 load test signs in with it.
+`npm run db:seed` in `backend/` also creates accounts for testing: `demo@gmail.com` (super admin) and `admin@gmail.com` (admin), both with the password `12345678`. The password is very weak, so never create this account on a public server (the seed skips it when `NODE_ENV=production`). The k6 load test signs in with it.

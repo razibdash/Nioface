@@ -3,7 +3,9 @@ import express from 'express'
 import helmet from 'helmet'
 import { pinoHttp } from 'pino-http'
 import { env } from './config/env.js'
+import { adminRouter } from './features/admin/index.js'
 import { authRouter } from './features/auth/index.js'
+import { campusRouter, verificationsRouter } from './features/campus/index.js'
 import { feedRouter, postsRouter } from './features/posts/index.js'
 import { searchRouter } from './features/search/index.js'
 import { usersRouter } from './features/users/index.js'
@@ -52,6 +54,9 @@ export function createApp() {
   app.use('/api/v1/feed', feedRouter)
   app.use('/api/v1/posts', postsRouter)
   app.use('/api/v1/search', searchRouter)
+  app.use('/api/v1/campuses', campusRouter)
+  app.use('/api/v1/admin/verifications', verificationsRouter)
+  app.use('/api/v1/admin', adminRouter)
 
   app.use(notFound)
   app.use(errorHandler)

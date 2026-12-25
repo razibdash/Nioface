@@ -28,6 +28,8 @@ const accountFields = {
   passwordHash: true,
   campusVerifiedAt: true,
   createdAt: true,
+  role: true,
+  bannedAt: true,
 } as const
 
 export function findAccount(where: { id: string } | { email: string }) {

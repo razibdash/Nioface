@@ -8,11 +8,12 @@ import { requestSponsorship, resetBusiness, sponsorships } from '@/mocks/busines
 import { createStore } from '@/store'
 import { signedIn } from '@/store/slices/authSlice'
 import { me } from '@/test/fakeApi'
+import type { Account } from '@/types/account'
 import AdminPage from '.'
 
-function renderAs(email: string, path = '/admin') {
+function renderAs(role: Account['role'], path = '/admin') {
   const store = createStore()
-  store.dispatch(signedIn({ ...me, email }))
+  store.dispatch(signedIn({ ...me, role }))
   render(
     <Provider store={store}>
       <MemoryRouter initialEntries={[path]}>
@@ -22,7 +23,7 @@ function renderAs(email: string, path = '/admin') {
   )
 }
 
-const staff = 'demo@gmail.com'
+const staff = 'ADMIN'
 
 describe('AdminPage', () => {
   beforeEach(async () => {
@@ -34,7 +35,7 @@ describe('AdminPage', () => {
   afterEach(() => vi.unstubAllGlobals())
 
   it('is closed to everyone else', () => {
-    renderAs('someone@example.com')
+    renderAs('MODERATOR')
     expect(screen.getByRole('heading', { name: 'This page is for Nioface staff' })).toBeInTheDocument()
   })
 

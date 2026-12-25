@@ -6,6 +6,7 @@ export const me = {
   email: 'nadia@du.ac.bd',
   name: 'Nadia',
   accountType: 'STUDENT' as const,
+  role: 'USER' as const,
   campusVerified: true,
   createdAt: '2026-12-01T00:00:00Z',
 }

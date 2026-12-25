@@ -1,6 +1,7 @@
 import { Prisma } from '../../generated/prisma/client.js'
 import { prisma } from '../../lib/prisma.js'
 import { redis } from '../../lib/redis.js'
+import { addEvent, TOPICS } from '../events/index.js'
 
 // Cached counts expire, so a wrong one cannot live long.
 const TTL_SECONDS = 60
@@ -12,9 +13,18 @@ const DIRTY = 'likes:dirty'
 const BUMP = `if redis.call('exists', KEYS[1]) == 1 then redis.call('incrby', KEYS[1], ARGV[1]) end`
 
 /** True when this is a new like. The primary key makes a repeat do nothing. */
-export async function insert(postId: string, userId: string) {
-  const { count } = await prisma.like.createMany({ data: { postId, userId }, skipDuplicates: true })
-  return count === 1
+export function insert(postId: string, userId: string) {
+  return prisma.$transaction(async (tx) => {
+    const { count } = await tx.like.createMany({ data: { postId, userId }, skipDuplicates: true })
+    if (count === 0) return false
+
+    const { authorId } = await tx.post.findUniqueOrThrow({ where: { id: postId }, select: { authorId: true } })
+    // Nobody is told about their own like. Keyed by the person told, so their events stay in order.
+    if (authorId !== userId) {
+      await addEvent(tx, { topic: TOPICS.social, key: authorId, type: 'post.liked', actorId: userId, data: { postId, ownerId: authorId } })
+    }
+    return true
+  })
 }
 
 export async function remove(postId: string, userId: string) {

@@ -91,6 +91,18 @@ describe('sign-in pages', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Wrong email or password.')
   })
 
+  it('tells a banned person why sign-in failed', async () => {
+    renderAt('/login')
+    await screen.findByRole('button', { name: 'Log in' })
+
+    api.mockResolvedValueOnce(reply(403, { code: 'banned' }))
+    type('Email', 'rahim@du.ac.bd')
+    type('Password', 'a long secret')
+    press('Log in')
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('This account is banned.')
+  })
+
   it('signs up in two steps', async () => {
     renderAt('/signup')
     await screen.findByRole('button', { name: 'Next step' })

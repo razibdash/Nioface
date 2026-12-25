@@ -1,6 +1,6 @@
 import { ApiError } from '@/services/apiClient'
 
-const known = ['invalid_credentials', 'invalid_code', 'too_many_attempts', 'weak_password', 'underage', 'invalid_request'] as const
+const known = ['invalid_credentials', 'invalid_code', 'too_many_attempts', 'weak_password', 'underage', 'invalid_request', 'banned'] as const
 
 /** The translation key that explains a failed request. */
 export function errorKey(error: unknown) {

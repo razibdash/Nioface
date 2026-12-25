@@ -9,6 +9,7 @@ import { GuestOnly, RequireAuth } from './guards'
 import {
   NotFoundPage,
   AdminPage,
+  SuperAdminPage,
   PremiumPage,
   NewStoryPage,
   StoryPage,
@@ -42,6 +43,8 @@ export const router = createBrowserRouter([
     element: <SessionRoot />,
     errorElement: <ErrorPage />,
     children: [
+      // Its own sign-in and layout, so it is outside both guards.
+      { path: '/super-admin', element: <SuperAdminPage /> },
       {
         element: <GuestOnly />,
         children: [

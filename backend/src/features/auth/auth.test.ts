@@ -38,7 +38,7 @@ vi.mock('../users/users.repository.js', () => ({
   findAccount: async (where: { id?: string; email?: string }) =>
     [...fake.users.values()].find((u) => u.id === where.id || u.email === where.email) ?? null,
   createAccount: async (data: any) => {
-    const user = { id: `u${fake.users.size + 1}`, createdAt: new Date(0), ...data }
+    const user = { id: `u${fake.users.size + 1}`, createdAt: new Date(0), role: 'USER', bannedAt: null, ...data }
     fake.users.set(user.id, user)
     return user
   },
@@ -130,6 +130,19 @@ describe('auth', () => {
     await me(first).expect(401)
     await me(second).expect(401)
     await post('/login', { email: person.email, password: 'another secret' }).expect(200)
+  })
+
+  it('tells a new member their role', async () => {
+    const cookie = await register()
+    expect((await me(cookie).expect(200)).body.role).toBe('USER')
+  })
+
+  it('refuses a banned person, without revealing the ban to a wrong password', async () => {
+    await register()
+    ;[...fake.users.values()][0].bannedAt = new Date()
+
+    expect((await post('/login', person).expect(403)).body.code).toBe('banned')
+    await post('/login', { email: person.email, password: 'wrong' }).expect(401)
   })
 
   it('keeps the member list for members', async () => {

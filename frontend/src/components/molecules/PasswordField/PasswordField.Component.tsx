@@ -14,7 +14,7 @@ export default function PasswordField({ showLabel, hideLabel, ...props }: Passwo
           type="button"
           aria-pressed={visible}
           onClick={() => setVisible(!visible)}
-          className="shrink-0 cursor-pointer text-sm font-bold text-primary"
+          className="shrink-0 cursor-pointer text-sm leading-6 font-bold text-primary"
         >
           {visible ? hideLabel : showLabel}
         </button>

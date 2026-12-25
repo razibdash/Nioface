@@ -21,7 +21,7 @@ export default function BusinessPage() {
   const tab: Tab = asked && asked in TABS ? (asked as Tab) : 'offers'
   const Panel = TABS[tab]
 
-  if (!business) return <EmptyState icon="ticket" title={t('business.onlyBusiness')} />
+  if (!business) return <EmptyState level={1} icon="ticket" title={t('business.onlyBusiness')} />
 
   return (
     <>

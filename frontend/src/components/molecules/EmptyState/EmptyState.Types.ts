@@ -6,4 +6,6 @@ export type EmptyStateProps = {
   description?: string
   actionLabel?: string
   onAction?: () => void
+  /** 1 when this is the whole page. */
+  level?: 1 | 3
 }

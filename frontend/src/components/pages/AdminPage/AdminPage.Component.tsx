@@ -22,7 +22,7 @@ export default function AdminPage() {
   const staff = useAppSelector((state) => isStaff(state.auth.account))
   const { t } = useTranslation()
 
-  if (!staff) return <EmptyState icon="user" title={t('admin.staffOnly')} />
+  if (!staff) return <EmptyState level={1} icon="user" title={t('admin.staffOnly')} />
   return <Panel />
 }
 

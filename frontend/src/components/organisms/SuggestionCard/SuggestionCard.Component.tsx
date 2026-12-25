@@ -14,7 +14,7 @@ export default function SuggestionCard() {
     <Card>
       <div className="flex items-center justify-between gap-element">
         <h2 className="font-bold">{t('people.title')}</h2>
-        <Link to="/friends" className="shrink-0 text-sm font-semibold text-primary hover:underline">
+        <Link to="/friends" className="shrink-0 text-sm leading-6 font-semibold text-primary hover:underline">
           {t('people.seeAll')}
         </Link>
       </div>

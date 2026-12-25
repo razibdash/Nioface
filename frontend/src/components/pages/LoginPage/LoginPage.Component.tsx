@@ -46,7 +46,7 @@ export default function LoginPage() {
           showLabel={t('auth.show')}
           hideLabel={t('auth.hide')}
         />
-        <Link to="/forgot" className="self-end text-sm font-bold text-primary">
+        <Link to="/forgot" className="self-end text-sm leading-6 font-bold text-primary">
           {t('auth.forgotLink')}
         </Link>
         {error && (

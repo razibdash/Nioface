@@ -419,9 +419,20 @@ const en: typeof bn = {
     },
     demo: 'The panel works on demo data: nothing real is removed, verified or banned.',
   },
+  notFound: {
+    title: 'Page not found',
+    hint: 'The link may be wrong, or the page was removed.',
+    home: 'Go to home',
+  },
+  crash: {
+    title: 'Something went wrong',
+    hint: 'Check your connection and reload the page.',
+    reload: 'Reload',
+  },
   search: 'Search Nioface',
   theme: { toLight: 'Switch to light mode', toDark: 'Switch to dark mode' },
   loading: 'Loading…',
+  skip: 'Skip to content',
 }
 
 export default en

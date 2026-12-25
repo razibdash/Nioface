@@ -22,7 +22,7 @@ export default function SponsorBanner() {
         {challenge.title}
       </Link>
       <span className="text-sm">{challenge.prize}</span>
-      <Link to="/premium" className="self-end text-sm underline">
+      <Link to="/premium" className="self-end text-sm leading-6 underline">
         {t('premium.hide')}
       </Link>
     </aside>

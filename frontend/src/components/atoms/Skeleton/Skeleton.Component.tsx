@@ -6,7 +6,7 @@ export default function Skeleton({ width = '100%', height = 16, circle = false }
     <div
       aria-hidden="true"
       data-testid="skeleton"
-      className={`animate-pulse bg-muted ${circle ? 'rounded-full' : 'rounded-lg'}`}
+      className={`motion-safe:animate-pulse bg-muted ${circle ? 'rounded-full' : 'rounded-lg'}`}
       style={{ width, height }}
     />
   )

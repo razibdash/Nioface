@@ -35,7 +35,7 @@ export default function ProfilePage() {
   const premium = isMe && Boolean(membership?.method)
 
   if (isLoading) return <PageLoader label={t('loading')} />
-  if (!member) return <EmptyState icon="friends" title={t('profile.notFound')} />
+  if (!member) return <EmptyState level={1} icon="friends" title={t('profile.notFound')} />
 
   const number = (value: number) => formatNumber(value, i18n.language)
   const short = (value: number) => formatCount(value, i18n.language)

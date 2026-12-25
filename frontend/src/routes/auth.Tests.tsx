@@ -71,6 +71,14 @@ describe('sign-in pages', () => {
     expect(api.mock.lastCall![1]?.headers).toMatchObject({ 'X-Requested-With': 'nioface' })
   })
 
+  it('does not ask to log in again when the server is only busy', async () => {
+    api.mockReset()
+    api.mockResolvedValueOnce(reply(429))
+    renderAt('/')
+
+    expect(await screen.findByRole('heading', { name: 'Something went wrong' })).toBeInTheDocument()
+  })
+
   it('explains a wrong password', async () => {
     renderAt('/login')
     await screen.findByRole('button', { name: 'Log in' })

@@ -5,4 +5,6 @@ export type MainLayoutProps = {
   children: ReactNode
   /** For pages with more than one column. */
   wide?: boolean
+  /** Text of the link that jumps past the menu. */
+  skipLabel?: string
 }

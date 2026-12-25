@@ -19,7 +19,7 @@ export default function PersonPage() {
   const { data: stats } = useGetFollowStatsQuery(id, { skip: !person })
   const [setFollow] = useSetFollowMutation()
 
-  if (!person) return <EmptyState icon="friends" title={t('profile.notFound')} />
+  if (!person) return <EmptyState level={1} icon="friends" title={t('profile.notFound')} />
   if (!stats) return <PageLoader label={t('loading')} />
 
   return (
@@ -46,7 +46,7 @@ export default function PersonPage() {
         </>
       }
     >
-      <BackHeader to="/friends" title={t('profile.posts')} backLabel={t('challenge.back')} />
+      <BackHeader level={2} to="/friends" title={t('profile.posts')} backLabel={t('challenge.back')} />
       <EmptyState icon="comment" title={t('profile.noPosts')} />
     </ProfileLayout>
   )

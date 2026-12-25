@@ -115,3 +115,24 @@
     font-family: var(--font-heading);
   }
 }
+
+/* Premium colours. Each pair keeps white or navy text readable on it. */
+[data-accent='green'] {
+  --color-primary: #0e6b5c;
+  --color-action: #0e6b5c;
+}
+
+[data-accent='plum'] {
+  --color-primary: #7b2d8e;
+  --color-action: #7b2d8e;
+}
+
+.dark[data-accent='green'] {
+  --color-primary: #2dd4bf;
+  --color-action: #0f766e;
+}
+
+.dark[data-accent='plum'] {
+  --color-primary: #d8a4ec;
+  --color-action: #8e3aa3;
+}

@@ -13,10 +13,8 @@ import { formatNumber } from '@/utils/formatNumber'
 import { isPhoto, readPhotos } from '@/utils/readPhotos'
 import type { PostComposerProps } from './PostComposer.Types'
 
-export const MAX_PHOTOS = 4
-
 /** The form for writing a post. The page holds the draft, so it can show it beside the form. */
-export default function PostComposer({ name, avatarUrl, draft, onChange, onSubmit, sending }: PostComposerProps) {
+export default function PostComposer({ name, avatarUrl, draft, onChange, onSubmit, sending, maxPhotos = 4 }: PostComposerProps) {
   const { t, i18n } = useTranslation()
   const [refused, setRefused] = useState(false)
   const number = (value: number) => formatNumber(value, i18n.language)
@@ -24,9 +22,9 @@ export default function PostComposer({ name, avatarUrl, draft, onChange, onSubmi
 
   async function choose(files: File[]) {
     const good = files.filter(isPhoto)
-    setRefused(good.length < files.length || photos.length + good.length > MAX_PHOTOS)
+    setRefused(good.length < files.length || photos.length + good.length > maxPhotos)
     const added = await readPhotos(good)
-    onChange({ ...draft, photos: [...photos, ...added].slice(0, MAX_PHOTOS) })
+    onChange({ ...draft, photos: [...photos, ...added].slice(0, maxPhotos) })
   }
 
   function handleSubmit(event: FormEvent) {
@@ -63,7 +61,7 @@ export default function PostComposer({ name, avatarUrl, draft, onChange, onSubmi
         </div>
         {refused && (
           <p role="alert" className="text-sm text-danger">
-            {t('post.photoRule')}
+            {t('post.photoRule', { max: number(maxPhotos) })}
           </p>
         )}
         <h2 className="font-medium">{t('post.feeling')}</h2>

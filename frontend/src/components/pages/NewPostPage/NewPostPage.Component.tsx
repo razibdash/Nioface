@@ -3,9 +3,10 @@ import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router'
 import BackHeader from '@/components/molecules/BackHeader'
 import PostCard from '@/components/organisms/PostCard'
-import PostComposer, { MAX_PHOTOS } from '@/components/organisms/PostComposer'
+import PostComposer from '@/components/organisms/PostComposer'
 import { useNewPost } from '@/hooks/useNewPost'
 import { useAppSelector } from '@/store'
+import { useGetMembershipQuery } from '@/store/premiumApi'
 import type { PostDraft } from '@/types/post'
 import { postMeta } from '@/utils/postMeta'
 import { isPhoto, readPhotos } from '@/utils/readPhotos'
@@ -28,11 +29,13 @@ export default function NewPostPage() {
   const [onceKey] = useState(() => crypto.randomUUID())
   const [openedAt] = useState(() => new Date().toISOString())
 
+  const maxPhotos = useGetMembershipQuery().data?.method ? 10 : 4
+
   const picked = arrival?.photos
   useEffect(() => {
     if (!picked) return
-    readPhotos(picked.filter(isPhoto).slice(0, MAX_PHOTOS)).then((photos) => setDraft((current) => ({ ...current, photos })))
-  }, [picked])
+    readPhotos(picked.filter(isPhoto).slice(0, maxPhotos)).then((photos) => setDraft((current) => ({ ...current, photos })))
+  }, [picked, maxPhotos])
 
   const name = account?.name ?? ''
   const empty = !draft.text.trim() && draft.photos.length === 0
@@ -54,7 +57,7 @@ export default function NewPostPage() {
 
       <div className="grid items-start gap-section lg:grid-cols-[22rem_minmax(0,1fr)]">
         <div className="flex flex-col gap-card">
-          <PostComposer name={name} draft={draft} onChange={setDraft} onSubmit={submit} sending={sending} />
+          <PostComposer name={name} draft={draft} onChange={setDraft} onSubmit={submit} sending={sending} maxPhotos={maxPhotos} />
           {failed && (
             <p role="alert" className="text-danger">
               {t('errors.unknown')}

@@ -10,6 +10,7 @@ import ProfileLayout from '@/components/templates/ProfileLayout'
 import { useAppSelector } from '@/store'
 import { useGetMemberQuery } from '@/store/api'
 import { useGetCoinSummaryQuery } from '@/store/coinsApi'
+import { useGetMembershipQuery } from '@/store/premiumApi'
 import { useGetFollowStatsQuery, useSetFollowMutation } from '@/store/peopleApi'
 import { useGetProfileDetailsQuery } from '@/store/settingsApi'
 import { formatCount, formatNumber } from '@/utils/formatNumber'
@@ -28,6 +29,8 @@ export default function ProfilePage() {
   // Edits are demo data, so only your own pass shows them.
   const { data: edited } = useGetProfileDetailsQuery(undefined, { skip: !isMe })
   const mine = isMe ? edited : undefined
+  const { data: membership } = useGetMembershipQuery(undefined, { skip: !isMe })
+  const premium = isMe && Boolean(membership?.method)
 
   if (isLoading) return <PageLoader label={t('loading')} />
   if (!member) return <EmptyState icon="friends" title={t('profile.notFound')} />
@@ -47,6 +50,11 @@ export default function ProfilePage() {
       {!business && (
         <Button variant="action" fullWidth onClick={() => navigate('/coins')}>
           {t('coins.history')}
+        </Button>
+      )}
+      {!business && (
+        <Button variant="muted" fullWidth onClick={() => navigate('/premium')}>
+          {t('premium.title')}
         </Button>
       )}
       <Button variant="muted" fullWidth onClick={() => navigate('/saved')}>
@@ -95,6 +103,7 @@ export default function ProfilePage() {
             bio={mine?.bio}
             details={[
               t(`auth.types.${member.accountType}`),
+              premium ? t('premium.member') : '',
               [mine?.department, mine?.campus, mine?.city].filter(Boolean).join(', '),
             ].filter(Boolean)}
             verifiedLabel={member.campusVerified ? t('profile.verified') : undefined}

@@ -1,4 +1,4 @@
-import { Suspense } from 'react'
+import { Suspense, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Outlet, ScrollRestoration, useLocation, useMatch } from 'react-router'
 import PageLoader from '@/components/atoms/PageLoader'
@@ -8,6 +8,7 @@ import SearchBox from '@/components/organisms/SearchBox'
 import MainLayout from '@/components/templates/MainLayout'
 import { useGetChatsQuery } from '@/store/chatApi'
 import { useGetNotificationsQuery } from '@/store/notificationsApi'
+import { useGetMembershipQuery } from '@/store/premiumApi'
 
 export default function AppLayout() {
   const { t } = useTranslation()
@@ -33,6 +34,13 @@ export default function AppLayout() {
   const chatList = useMatch('/chat')
   const { data: chats } = useGetChatsQuery()
   const unread = chats?.reduce((sum, one) => sum + one.unread, 0)
+
+  // A Premium colour is set on the page itself, so every screen takes it.
+  const accent = useGetMembershipQuery().data?.accent
+  useEffect(() => {
+    if (accent) document.documentElement.dataset.accent = accent
+    return () => void delete document.documentElement.dataset.accent
+  }, [accent])
 
   // The search page has its own box.
   const searching = useMatch('/search')

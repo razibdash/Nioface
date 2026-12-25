@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 import FilterTabs from '@/components/molecules/FilterTabs'
 import PostList from '@/components/organisms/PostList'
+import SponsorBanner from '@/components/organisms/SponsorBanner'
 import StoryStrip from '@/components/organisms/StoryStrip'
 import SuggestionCard from '@/components/organisms/SuggestionCard'
 import { useAppSelector } from '@/store'
@@ -36,9 +37,12 @@ export default function FeedPage() {
           campus={campus || undefined}
           composer
           between={
-            <div className="lg:hidden">
-              <SuggestionCard />
-            </div>
+            <>
+              <SponsorBanner />
+              <div className="lg:hidden">
+                <SuggestionCard />
+              </div>
+            </>
           }
         />
       </div>

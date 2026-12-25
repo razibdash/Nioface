@@ -7,4 +7,5 @@ export type PostComposerProps = {
   onChange: (draft: PostDraft) => void
   onSubmit: () => void
   sending: boolean
+  maxPhotos?: number
 }

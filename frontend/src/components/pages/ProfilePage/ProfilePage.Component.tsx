@@ -6,29 +6,27 @@ import EmptyState from '@/components/molecules/EmptyState'
 import CampusPass from '@/components/organisms/CampusPass'
 import PostList from '@/components/organisms/PostList'
 import ProfileLayout from '@/components/templates/ProfileLayout'
-import { useSubmit } from '@/hooks/useSubmit'
-import { logout, logoutAll } from '@/services/authService'
-import { useAppDispatch, useAppSelector } from '@/store'
-import { api, useGetMemberQuery } from '@/store/api'
+import { useAppSelector } from '@/store'
+import { useGetMemberQuery } from '@/store/api'
 import { useGetCoinSummaryQuery } from '@/store/coinsApi'
 import { useGetFollowStatsQuery, useSetFollowMutation } from '@/store/peopleApi'
-import { signedOut } from '@/store/slices/authSlice'
-import { forgetSearches } from '@/utils/recentSearches'
+import { useGetProfileDetailsQuery } from '@/store/settingsApi'
 import { formatCount, formatNumber } from '@/utils/formatNumber'
 import { levelOf } from '@/utils/levels'
 
 export default function ProfilePage() {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
-  const dispatch = useAppDispatch()
   const myId = useAppSelector((state) => state.auth.account?.id ?? '')
   const { id = myId } = useParams()
   const { data: member, isLoading } = useGetMemberQuery(id)
   const { data: follow } = useGetFollowStatsQuery(id)
   const [setFollow] = useSetFollowMutation()
-  const { busy, error, run } = useSubmit()
   const isMe = id === myId
   const { data: wallet } = useGetCoinSummaryQuery(undefined, { skip: !isMe })
+  // Edits are demo data, so only your own pass shows them.
+  const { data: edited } = useGetProfileDetailsQuery(undefined, { skip: !isMe })
+  const mine = isMe ? edited : undefined
 
   if (isLoading) return <PageLoader label={t('loading')} />
   if (!member) return <EmptyState icon="friends" title={t('profile.notFound')} />
@@ -38,15 +36,6 @@ export default function ProfilePage() {
   const business = member.accountType === 'BUSINESS'
   const level = wallet && levelOf(wallet.earned)
 
-  const signOut = (request: () => Promise<void>) =>
-    run(async () => {
-      await request()
-      forgetSearches()
-      dispatch(signedOut())
-      // The next person at this computer must not see cached pages.
-      dispatch(api.util.resetApiState())
-    })
-
   const actions = isMe ? (
     <div className="flex flex-col gap-element">
       {!business && (
@@ -54,22 +43,14 @@ export default function ProfilePage() {
           {t('coins.history')}
         </Button>
       )}
-      <Button variant="ghost" fullWidth disabled title={t('profile.editNotBuilt')}>
-        {t('profile.edit')}
-      </Button>
       <div className="flex gap-element">
-        <Button variant="ghost" fullWidth disabled={busy} onClick={() => signOut(logout)}>
-          {t('auth.logout')}
+        <Button variant="secondary" fullWidth onClick={() => navigate('/profile/edit')}>
+          {t('profile.edit')}
         </Button>
-        <Button variant="ghost" fullWidth disabled={busy} onClick={() => signOut(logoutAll)}>
-          {t('auth.logoutAll')}
+        <Button variant="muted" fullWidth onClick={() => navigate('/settings')}>
+          {t('settings.title')}
         </Button>
       </div>
-      {error && (
-        <p role="alert" className="text-danger">
-          {t(error)}
-        </p>
-      )}
     </div>
   ) : (
     <div className="flex flex-col gap-element">
@@ -100,8 +81,13 @@ export default function ProfilePage() {
       aside={
         <>
           <CampusPass
-            name={member.name}
-            details={[t(`auth.types.${member.accountType}`)]}
+            name={mine?.name ?? member.name}
+            avatarUrl={mine?.photo ?? undefined}
+            bio={mine?.bio}
+            details={[
+              t(`auth.types.${member.accountType}`),
+              [mine?.department, mine?.campus, mine?.city].filter(Boolean).join(', '),
+            ].filter(Boolean)}
             verifiedLabel={member.campusVerified ? t('profile.verified') : undefined}
             stats={[
               { label: t('profile.posts'), value: short(member.stats.posts) },

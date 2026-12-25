@@ -7,6 +7,7 @@ import {
   ChallengesPage,
   CoinsPage,
   ComingSoonPage,
+  EditProfilePage,
   FeedPage,
   ForgotPasswordPage,
   GiftCoinsPage,
@@ -18,6 +19,7 @@ import {
   PersonPage,
   ProfilePage,
   SearchPage,
+  SettingsPage,
   SignupPage,
 } from './lazyPages'
 import SessionRoot from './SessionRoot'
@@ -55,6 +57,8 @@ export const router = createBrowserRouter([
               { path: '/people/:id', element: <PersonPage /> },
               { path: '/search', element: <SearchPage /> },
               { path: '/profile', element: <ProfilePage /> },
+              { path: '/profile/edit', element: <EditProfilePage /> },
+              { path: '/settings', element: <SettingsPage /> },
               { path: '/users/:id', element: <ProfilePage /> },
             ],
           },

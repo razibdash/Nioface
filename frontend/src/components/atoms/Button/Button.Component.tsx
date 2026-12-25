@@ -4,6 +4,7 @@ const variants = {
   action: 'bg-action text-on-action hover:opacity-90',
   primary: 'bg-primary text-on-primary hover:opacity-90',
   secondary: 'bg-secondary text-on-secondary hover:opacity-90',
+  muted: 'bg-muted text-text hover:opacity-90',
   ghost: 'bg-transparent text-text hover:bg-muted',
   danger: 'bg-danger text-surface hover:opacity-90',
 }

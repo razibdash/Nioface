@@ -37,13 +37,14 @@ describe('ProfilePage', () => {
   })
   afterEach(() => vi.unstubAllGlobals())
 
-  it('shows my pass, totals, posts and a way to log out', async () => {
+  it('shows my pass, totals, posts and the way to edit and settings', async () => {
     renderAt('/profile')
 
     expect(await screen.findByRole('heading', { name: 'Nadia' })).toBeInTheDocument()
     expect(screen.getByText('1.3K')).toBeInTheDocument()
     expect(await screen.findByText('Post a')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Log out' })).toBeEnabled()
+    expect(screen.getByRole('button', { name: 'Edit profile' })).toBeEnabled()
+    expect(screen.getByRole('button', { name: 'Settings' })).toBeEnabled()
     expect(screen.getByRole('textbox', { name: 'New post' })).toBeInTheDocument()
   })
 

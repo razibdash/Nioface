@@ -10,6 +10,8 @@ import DeleteAccount from '@/components/organisms/DeleteAccount'
 import PasswordForm from '@/components/organisms/PasswordForm'
 import { useSubmit } from '@/hooks/useSubmit'
 import { useTheme } from '@/hooks/useTheme'
+import { resetBusiness } from '@/mocks/business'
+import { resetChats } from '@/mocks/chat'
 import { resetPostExtras } from '@/mocks/postExtras'
 import { resetSettings } from '@/mocks/settings'
 import { logout, logoutAll } from '@/services/authService'
@@ -48,6 +50,8 @@ export default function SettingsPage() {
       forgetSearches()
       resetSettings()
       resetPostExtras()
+      resetBusiness()
+      resetChats()
       dispatch(signedOut())
       // The next person at this computer must not see cached pages.
       dispatch(api.util.resetApiState())

@@ -30,7 +30,7 @@ frontend/src/
 ├── i18n/          Translation setup and text in each language
 ├── routes/        Route list
 ├── services/      API calls
-├── mocks/         Demo data for screens whose API is not built (challenges, coins, people, notifications, settings, post photos, saves and reports)
+├── mocks/         Demo data for screens whose API is not built (challenges, coins, people, notifications, settings, post photos, saves and reports, business offers and coupons, chat)
 ├── store/         Redux store, slices and the RTK Query API (posts, likes, comments, profiles)
 ├── styles/        Tailwind import and theme
 ├── test/          Test setup

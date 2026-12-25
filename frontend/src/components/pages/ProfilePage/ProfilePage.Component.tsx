@@ -4,6 +4,7 @@ import Button from '@/components/atoms/Button'
 import PageLoader from '@/components/atoms/PageLoader'
 import EmptyState from '@/components/molecules/EmptyState'
 import CampusPass from '@/components/organisms/CampusPass'
+import ShopOffers from '@/components/organisms/ShopOffers'
 import PostList from '@/components/organisms/PostList'
 import ProfileLayout from '@/components/templates/ProfileLayout'
 import { useAppSelector } from '@/store'
@@ -38,6 +39,11 @@ export default function ProfilePage() {
 
   const actions = isMe ? (
     <div className="flex flex-col gap-element">
+      {business && (
+        <Button variant="action" fullWidth onClick={() => navigate('/business')}>
+          {t('business.title')}
+        </Button>
+      )}
       {!business && (
         <Button variant="action" fullWidth onClick={() => navigate('/coins')}>
           {t('coins.history')}
@@ -67,7 +73,7 @@ export default function ProfilePage() {
         {t(follow?.isFollowing ? 'people.following' : 'profile.follow')}
       </Button>
       <div className="flex gap-element">
-        <Button variant="secondary" fullWidth onClick={() => navigate('/chat')}>
+        <Button variant="secondary" fullWidth onClick={() => navigate(`/chat/${id}`)}>
           {t('profile.message')}
         </Button>
         {!business && (
@@ -118,6 +124,7 @@ export default function ProfilePage() {
         </>
       }
     >
+      {business && !isMe && <ShopOffers />}
       {!business && (
         <section className="flex flex-col gap-element">
           <h2 className="text-xl font-bold">{t('profile.wonTickets')}</h2>

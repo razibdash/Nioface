@@ -20,7 +20,7 @@ const shortcuts: NavItem[] = [
   { to: '/notifications', key: 'notifications', icon: 'bell' },
 ]
 
-export default function Navbar({ actions, search, unseen = 0 }: NavbarProps) {
+export default function Navbar({ actions, search, unseen = 0, unread = 0 }: NavbarProps) {
   const { t } = useTranslation()
 
   return (
@@ -90,10 +90,15 @@ export default function Navbar({ actions, search, unseen = 0 }: NavbarProps) {
             <NavLink
               key={item.to}
               to={item.to}
-              className="flex min-h-12 min-w-14 flex-col items-center justify-center rounded-xl text-xs font-semibold text-text-muted hover:bg-muted aria-[current=page]:text-primary md:h-16 md:w-18 md:aria-[current=page]:bg-muted"
+              className="relative flex min-h-12 min-w-14 flex-col items-center justify-center rounded-xl text-xs font-semibold text-text-muted hover:bg-muted aria-[current=page]:text-primary md:h-16 md:w-18 md:aria-[current=page]:bg-muted"
             >
               <Icon name={item.icon} />
               <span>{t(`nav.${item.key}`)}</span>
+              {item.key === 'chat' && (
+                <span className="absolute top-0 right-0">
+                  <Badge count={unread} />
+                </span>
+              )}
             </NavLink>
           ),
         )}

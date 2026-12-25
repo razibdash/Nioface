@@ -40,7 +40,7 @@ export default function PersonPage() {
           >
             {t(stats.isFollowing ? 'people.following' : 'profile.follow')}
           </Button>
-          <Button variant="secondary" fullWidth onClick={() => navigate('/chat')}>
+          <Button variant="secondary" fullWidth onClick={() => navigate(`/chat/${id}`)}>
             {t('profile.message')}
           </Button>
         </>

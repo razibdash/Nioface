@@ -6,6 +6,7 @@ import Navbar from '@/components/organisms/Navbar'
 import PreferenceToggles from '@/components/organisms/PreferenceToggles'
 import SearchBox from '@/components/organisms/SearchBox'
 import MainLayout from '@/components/templates/MainLayout'
+import { useGetChatsQuery } from '@/store/chatApi'
 import { useGetNotificationsQuery } from '@/store/notificationsApi'
 
 export default function AppLayout() {
@@ -27,17 +28,22 @@ export default function AppLayout() {
 
   const { data: inbox } = useGetNotificationsQuery()
 
+  const chat = useMatch('/chat/:id')
+  const chatList = useMatch('/chat')
+  const { data: chats } = useGetChatsQuery()
+  const unread = chats?.reduce((sum, one) => sum + one.unread, 0)
+
   // The search page has its own box.
   const searching = useMatch('/search')
 
-  const navbar = <Navbar actions={<PreferenceToggles />} search={searching ? null : <SearchBox />} unseen={inbox?.unseen} />
+  const navbar = <Navbar actions={<PreferenceToggles />} search={searching ? null : <SearchBox />} unseen={inbox?.unseen} unread={unread} />
 
   return (
-    <MainLayout navbar={navbar} wide={Boolean(ownProfile || otherProfile || challenges || challenge || coins || home || people || person || writing)}>
+    <MainLayout navbar={navbar} wide={Boolean(ownProfile || otherProfile || challenges || challenge || coins || home || people || person || writing || chat || chatList)}>
       {/* Going back returns to the same place in the feed. */}
       <ScrollRestoration />
       {/* The key shows the loader on each new page. Without it React keeps the old page while the next downloads. */}
-      <Suspense key={challenge ? '/challenges' : pathname} fallback={<PageLoader label={t('loading')} />}>
+      <Suspense key={challenge ? '/challenges' : chat ? '/chat' : pathname} fallback={<PageLoader label={t('loading')} />}>
         <Outlet />
       </Suspense>
     </MainLayout>

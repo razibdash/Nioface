@@ -6,4 +6,6 @@ export type NavbarProps = {
   search?: ReactNode
   /** New notifications since they were last looked at. */
   unseen?: number
+  /** Messages not read yet. */
+  unread?: number
 }

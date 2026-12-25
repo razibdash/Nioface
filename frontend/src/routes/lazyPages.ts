@@ -2,7 +2,7 @@ import { lazy } from 'react'
 
 // Each page is downloaded only when it is first opened.
 export const FeedPage = lazy(() => import('@/components/pages/FeedPage'))
-export const ComingSoonPage = lazy(() => import('@/components/pages/ComingSoonPage'))
+export const ChatPage = lazy(() => import('@/components/pages/ChatPage'))
 export const LoginPage = lazy(() => import('@/components/pages/LoginPage'))
 export const SignupPage = lazy(() => import('@/components/pages/SignupPage'))
 export const ForgotPasswordPage = lazy(() => import('@/components/pages/ForgotPasswordPage'))
@@ -22,3 +22,4 @@ export const EditProfilePage = lazy(() => import('@/components/pages/EditProfile
 export const SettingsPage = lazy(() => import('@/components/pages/SettingsPage'))
 export const PostPage = lazy(() => import('@/components/pages/PostPage'))
 export const SavedPage = lazy(() => import('@/components/pages/SavedPage'))
+export const BusinessPage = lazy(() => import('@/components/pages/BusinessPage'))

@@ -2,11 +2,12 @@ import { createBrowserRouter } from 'react-router'
 import AppLayout from './AppLayout'
 import { GuestOnly, RequireAuth } from './guards'
 import {
+  ChatPage,
+  BusinessPage,
   ChallengeJoinPage,
   ChallengeResultPage,
   ChallengesPage,
   CoinsPage,
-  ComingSoonPage,
   EditProfilePage,
   FeedPage,
   ForgotPasswordPage,
@@ -55,8 +56,10 @@ export const router = createBrowserRouter([
               { path: '/new', element: <NewPostPage /> },
               { path: '/posts/:id', element: <PostPage /> },
               { path: '/saved', element: <SavedPage /> },
+              { path: '/business', element: <BusinessPage /> },
               { path: '/friends', element: <PeoplePage /> },
-              { path: '/chat', element: <ComingSoonPage title="chat" /> },
+              { path: '/chat', element: <ChatPage /> },
+              { path: '/chat/:id', element: <ChatPage /> },
               { path: '/notifications', element: <NotificationsPage /> },
               { path: '/people/:id', element: <PersonPage /> },
               { path: '/search', element: <SearchPage /> },

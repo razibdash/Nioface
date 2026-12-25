@@ -1,7 +1,21 @@
 import { createBrowserRouter } from 'react-router'
 import AppLayout from './AppLayout'
 import { GuestOnly, RequireAuth } from './guards'
-import { ComingSoonPage, FeedPage, ForgotPasswordPage, LoginPage, NewPostPage, ProfilePage, SignupPage } from './lazyPages'
+import {
+  ChallengeJoinPage,
+  ChallengeResultPage,
+  ChallengesPage,
+  CoinsPage,
+  ComingSoonPage,
+  FeedPage,
+  ForgotPasswordPage,
+  GiftCoinsPage,
+  LeaderboardPage,
+  LoginPage,
+  NewPostPage,
+  ProfilePage,
+  SignupPage,
+} from './lazyPages'
 import SessionRoot from './SessionRoot'
 
 export const router = createBrowserRouter([
@@ -23,7 +37,13 @@ export const router = createBrowserRouter([
             element: <AppLayout />,
             children: [
               { path: '/', element: <FeedPage /> },
-              { path: '/challenges', element: <ComingSoonPage title="challenges" /> },
+              { path: '/challenges', element: <ChallengesPage /> },
+              { path: '/challenges/:id', element: <ChallengesPage /> },
+              { path: '/challenges/:id/join', element: <ChallengeJoinPage /> },
+              { path: '/challenges/:id/board', element: <LeaderboardPage /> },
+              { path: '/challenges/:id/result', element: <ChallengeResultPage /> },
+              { path: '/coins', element: <CoinsPage /> },
+              { path: '/coins/gift', element: <GiftCoinsPage /> },
               { path: '/new', element: <NewPostPage /> },
               { path: '/friends', element: <ComingSoonPage title="friends" /> },
               { path: '/chat', element: <ComingSoonPage title="chat" /> },

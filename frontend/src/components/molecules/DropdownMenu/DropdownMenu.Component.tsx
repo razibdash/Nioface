@@ -33,7 +33,7 @@ export default function DropdownMenu({ label, items }: DropdownMenuProps) {
             <li key={item.label}>
               <button
                 type="button"
-                className={`w-full cursor-pointer rounded-md px-card py-element text-left hover:bg-muted ${item.danger ? 'text-danger' : 'text-text'}`}
+                className={`w-full cursor-pointer rounded-lg px-card py-element text-left hover:bg-muted ${item.danger ? 'text-danger' : 'text-text'}`}
                 onClick={() => {
                   setOpen(false)
                   item.onSelect()

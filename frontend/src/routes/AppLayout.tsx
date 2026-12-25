@@ -12,14 +12,19 @@ export default function AppLayout() {
   const ownProfile = useMatch('/profile')
   const otherProfile = useMatch('/users/:id')
 
+  const challenges = useMatch('/challenges')
+  const challenge = useMatch('/challenges/:id')
+
+  const coins = useMatch('/coins')
+
   const navbar = <Navbar actions={<PreferenceToggles />} />
 
   return (
-    <MainLayout navbar={navbar} wide={Boolean(ownProfile || otherProfile)}>
+    <MainLayout navbar={navbar} wide={Boolean(ownProfile || otherProfile || challenges || challenge || coins)}>
       {/* Going back returns to the same place in the feed. */}
       <ScrollRestoration />
       {/* The key shows the loader on each new page. Without it React keeps the old page while the next downloads. */}
-      <Suspense key={pathname} fallback={<PageLoader label={t('loading')} />}>
+      <Suspense key={challenge ? '/challenges' : pathname} fallback={<PageLoader label={t('loading')} />}>
         <Outlet />
       </Suspense>
     </MainLayout>

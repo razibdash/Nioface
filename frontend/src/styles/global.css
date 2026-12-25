@@ -34,6 +34,10 @@
 
   /* Status */
   --color-like: #c7361d;
+
+  /* Open challenge tickets */
+  --color-ticket: #c7361d;
+  --color-on-ticket: #ffffff;
   --color-success: #15803d;
   --color-danger: #b91c1c;
 
@@ -95,6 +99,7 @@
   --color-text-muted: #a3adc6;
 
   --color-like: #ff7a66;
+  --color-ticket: #b93a22;
   --color-success: #4ade80;
   --color-danger: #f87171;
 }

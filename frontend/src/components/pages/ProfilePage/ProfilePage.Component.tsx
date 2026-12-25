@@ -10,11 +10,10 @@ import { useSubmit } from '@/hooks/useSubmit'
 import { logout, logoutAll } from '@/services/authService'
 import { useAppDispatch, useAppSelector } from '@/store'
 import { api, useGetMemberQuery } from '@/store/api'
+import { useGetCoinSummaryQuery } from '@/store/coinsApi'
 import { signedOut } from '@/store/slices/authSlice'
 import { formatCount, formatNumber } from '@/utils/formatNumber'
-
-// Coins and levels are not built yet, so everyone is at the start.
-const START = { coins: 0, level: 1, nextLevelAt: 500 }
+import { levelOf } from '@/utils/levels'
 
 export default function ProfilePage() {
   const { t, i18n } = useTranslation()
@@ -25,6 +24,7 @@ export default function ProfilePage() {
   const { data: member, isLoading } = useGetMemberQuery(id)
   const { busy, error, run } = useSubmit()
   const isMe = id === myId
+  const { data: wallet } = useGetCoinSummaryQuery(undefined, { skip: !isMe })
 
   if (isLoading) return <PageLoader label={t('loading')} />
   if (!member) return <EmptyState icon="friends" title={t('profile.notFound')} />
@@ -32,6 +32,7 @@ export default function ProfilePage() {
   const number = (value: number) => formatNumber(value, i18n.language)
   const short = (value: number) => formatCount(value, i18n.language)
   const business = member.accountType === 'BUSINESS'
+  const level = wallet && levelOf(wallet.earned)
 
   const signOut = (request: () => Promise<void>) =>
     run(async () => {
@@ -43,7 +44,12 @@ export default function ProfilePage() {
 
   const actions = isMe ? (
     <div className="flex flex-col gap-element">
-      <Button variant="action" fullWidth disabled title={t('profile.editNotBuilt')}>
+      {!business && (
+        <Button variant="action" fullWidth onClick={() => navigate('/coins')}>
+          {t('coins.history')}
+        </Button>
+      )}
+      <Button variant="ghost" fullWidth disabled title={t('profile.editNotBuilt')}>
         {t('profile.edit')}
       </Button>
       <div className="flex gap-element">
@@ -61,9 +67,16 @@ export default function ProfilePage() {
       )}
     </div>
   ) : (
-    <Button variant="secondary" fullWidth onClick={() => navigate('/chat')}>
-      {t('profile.message')}
-    </Button>
+    <div className="flex gap-element">
+      <Button variant="secondary" fullWidth onClick={() => navigate('/chat')}>
+        {t('profile.message')}
+      </Button>
+      {!business && (
+        <Button variant="action" fullWidth onClick={() => navigate(`/coins/gift?to=${encodeURIComponent(id)}`)}>
+          {t('coins.give')}
+        </Button>
+      )}
+    </div>
   )
 
   return (
@@ -79,18 +92,19 @@ export default function ProfilePage() {
               { label: t('profile.likes'), value: short(member.stats.likes) },
               { label: t('profile.comments'), value: short(member.stats.comments) },
             ]}
+            // Only your own coins are known so far.
             progress={
-              business
+              business || !isMe || !wallet || !level
                 ? undefined
                 : {
-                    levelLabel: t('profile.level', { level: number(START.level) }),
-                    coins: number(START.coins),
+                    levelLabel: t('profile.level', { level: number(level.level) }),
+                    coins: number(wallet.balance),
                     coinsLabel: t('profile.coins'),
-                    nextLabel: t('profile.toNextLevel', {
-                      coins: number(START.nextLevelAt - START.coins),
-                      level: number(START.level + 1),
-                    }),
-                    percent: 0,
+                    nextLabel: level.remaining
+                      ? t('profile.toNextLevel', { coins: number(level.remaining), level: number(level.level + 1) })
+                      : t('coins.topLevel'),
+                    percent: level.percent,
+                    href: '/coins',
                   }
             }
           />

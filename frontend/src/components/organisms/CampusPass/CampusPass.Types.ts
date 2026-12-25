@@ -17,5 +17,7 @@ export type CampusPassProps = {
     nextLabel: string
     /** From 0 to 100. */
     percent: number
+    /** Where the coin history is. */
+    href?: string
   }
 }

@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import CoinPill from '@/components/atoms/CoinPill'
 import type { CampusPassProps } from './CampusPass.Types'
 
@@ -41,7 +42,13 @@ export default function CampusPass({ name, avatarUrl, details, verifiedLabel, bi
         <div className="flex flex-col gap-element border-t-2 border-dashed border-on-pass/40 p-card">
           <div className="flex items-center justify-between gap-element">
             <strong className="font-heading text-xl">{progress.levelLabel}</strong>
-            <CoinPill amount={progress.coins} label={progress.coinsLabel} />
+            {progress.href ? (
+              <Link to={progress.href} className="rounded-full">
+                <CoinPill amount={progress.coins} label={progress.coinsLabel} />
+              </Link>
+            ) : (
+              <CoinPill amount={progress.coins} label={progress.coinsLabel} />
+            )}
           </div>
           <div
             role="progressbar"

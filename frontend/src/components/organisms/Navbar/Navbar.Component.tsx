@@ -68,7 +68,7 @@ export default function Navbar({ actions }: NavbarProps) {
               key={item.to}
               to={item.to}
               aria-label={t('nav.newPost')}
-              className="flex size-13 items-center justify-center rounded-2xl bg-action text-on-action md:h-16 md:w-18 md:flex-col md:bg-transparent md:text-text-muted md:hover:bg-muted md:aria-[current=page]:bg-muted md:aria-[current=page]:text-primary"
+              className="flex size-13 items-center justify-center rounded-xl bg-action text-on-action md:h-16 md:w-18 md:flex-col md:bg-transparent md:text-text-muted md:hover:bg-muted md:aria-[current=page]:bg-muted md:aria-[current=page]:text-primary"
             >
               <Icon name={item.icon} />
               <span className="hidden text-xs font-semibold md:block">{t('nav.post')}</span>
@@ -77,7 +77,7 @@ export default function Navbar({ actions }: NavbarProps) {
             <NavLink
               key={item.to}
               to={item.to}
-              className="flex min-h-12 min-w-14 flex-col items-center justify-center rounded-2xl text-xs font-semibold text-text-muted hover:bg-muted aria-[current=page]:text-primary md:h-16 md:w-18 md:aria-[current=page]:bg-muted"
+              className="flex min-h-12 min-w-14 flex-col items-center justify-center rounded-xl text-xs font-semibold text-text-muted hover:bg-muted aria-[current=page]:text-primary md:h-16 md:w-18 md:aria-[current=page]:bg-muted"
             >
               <Icon name={item.icon} />
               <span>{t(`nav.${item.key}`)}</span>
